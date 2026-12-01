@@ -1,209 +1,210 @@
-"""Identity header, overview and public engineering activity."""
+"""Identity header, executive overview and engineering analytics."""
 
 from __future__ import annotations
 
 import math
 
-from .components import (T_BODY, T_LABEL, T_LEAD, T_SMALL, T_TITLE, Ctx, finish, grid, head, label, note, tile,
-                         wrap)
-from .model import KINDS, fmt_date, fmt_int
-from .svg import circle, document, el, g, line, rect, text, text_width
+from .components import PAD, W, Ctx, css, frame, label, note, pill, pill_width, tile, unavailable
+from .model import KINDS, MONTHS, fmt_date, fmt_int
+from .svg import circle, document, el, g, line, num, path, rect, text, text_width
 
 REDUCED = "@media (prefers-reduced-motion:reduce){.anim,.anim *{animation:none!important}}"
-
-
-def _initials(name: str) -> str:
-    parts = [p for p in name.split() if p]
-    return (parts[0][0] + (parts[-1][0] if len(parts) > 1 else "")).upper()
 
 
 # --- Header ----------------------------------------------------------------------------------
 
 def header(m: dict, ctx: Ctx) -> str:
-    p, c, P = m["profile"], ctx.c, ctx.P
-    org = p["organization"]["name"]
-    defs = el("defs", [
-        el("linearGradient", [el("stop", None, offset="0", stop_color=c["accent"]),
-                              el("stop", None, offset="1", stop_color=c["accent_alt"])],
-           id="edge", x1="0", y1="0", x2="1", y2="1"),
-        el("pattern", [circle(1, 1, 1, fill=c["border"])], id="dots", width="18", height="18", patternUnits="userSpaceOnUse"),
-    ])
-    parts = [defs]
-    mark = 64 if ctx.wide else 56
-    mx, my = P, 36
-    name_size = {"wide": 46, "medium": 40, "narrow": 34}[ctx.layout]
-    if ctx.narrow:
-        tx, name_y = P, my + mark + 48
-    else:
-        tx, name_y = P + mark + 22, my + 52
-    if ctx.wide:
-        parts.append(rect(ctx.W - 300, 1, 299, 10, fill="none"))
-    # Monogram mark: initials in a gradient-stroked square (a personal mark, not a product logo).
-    parts.append(rect(mx, my, mark, mark, rx=16, fill=c["surface_alt"], stroke="url(#edge)", stroke_width=2))
-    parts.append(text(mx + mark / 2, my + mark / 2 + 9, _initials(p["name"]), class_="mono b", fill=c["text"],
-                      font_size=mark * 0.38, text_anchor="middle", letter_spacing="0.04em"))
-    handle = f"@{m['login']}"
-    if ctx.narrow:
-        parts.append(text(mx + mark + 16, my + 26, handle, class_="mono ac", font_size=T_BODY))
-        parts.append(text(mx + mark + 16, my + 48, org, class_="mu", font_size=T_SMALL))
-    else:
-        parts.append(text(tx, my + 4, f"{handle}  ·  {org}", class_="mono mu", font_size=T_SMALL))
-    parts.append(text(tx, name_y, p["name"], class_="tx b", font_size=name_size, letter_spacing="-0.02em"))
-    y = name_y + 30
-    text_w = (ctx.W - P - tx) - (300 if ctx.wide else 0)
-    for ln in wrap(p["headline"], text_w, T_LEAD + 2):
-        parts.append(text(tx, y, ln, class_="mu", font_size=T_LEAD + 2))
-        y += 24
-    for ln in wrap(p["tagline"], text_w, T_BODY):
-        parts.append(text(tx, y, ln, class_="sb", font_size=T_BODY))
-        y += 22
-    # Focus areas as a quiet list, not badges.
-    y += 18
-    parts.append(line(P, y - 8, ctx.W - P, y - 8, stroke=c["border"]))
-    cols = ctx.columns(4, 2, 1)
-    for i, x, w in grid(ctx, len(p["focus_areas"]), cols, gap=16):
-        yy = y + 16 + (i // cols) * 26
-        parts.append(rect(x, yy - 9, 6, 6, rx=1.5, fill=c["accent"] if i % 2 == 0 else c["accent_alt"]))
-        parts.append(text(x + 14, yy - 2, p["focus_areas"][i], class_="tx", font_size=T_SMALL))
-    h = y + 16 + math.ceil(len(p["focus_areas"]) / cols) * 26 + 8
-    extra = ""
-    if ctx.wide:
-        # Decorative system graph; gentle flow animation, disabled under reduced motion.
-        extra = ("@keyframes flow{to{stroke-dashoffset:-24}}.flow{stroke-dasharray:4 8;animation:flow 2.4s linear infinite}"
-                 + REDUCED)
-        nodes = {"c1": (660, 46), "c2": (736, 46), "c3": (812, 46), "s1": (698, 92), "s2": (774, 92),
-                 "d1": (660, 138), "d2": (736, 138), "d3": (812, 138)}
-        edges = [("c1", "s1"), ("c2", "s1"), ("c2", "s2"), ("c3", "s2"), ("s1", "s2"),
-                 ("s1", "d1"), ("s1", "d2"), ("s2", "d2"), ("s2", "d3")]
-        graph = [rect(624, 24, 232, 138, fill="url(#dots)", opacity="0.6")]
-        for a_, b_ in edges:
-            (x1, y1), (x2, y2) = nodes[a_], nodes[b_]
-            graph.append(line(x1, y1, x2, y2, stroke=c["border"], stroke_width=1.4))
-            graph.append(line(x1, y1, x2, y2, stroke="url(#edge)", stroke_width=1.6, class_="flow"))
-        for key, (nx, ny) in sorted(nodes.items()):
-            tone = c["accent_alt"] if key.startswith("s") else c["accent"]
-            size = 18 if key.startswith("s") else 14
-            graph.append(rect(nx - size / 2, ny - size / 2, size, size, rx=4, fill=c["surface"], stroke=tone, stroke_width=1.6))
-            graph.append(rect(nx - 3, ny - 3, 6, 6, rx=1.5, fill=tone))
-        parts.append(g(graph, class_="anim"))
-    parts.insert(1, rect(0.5, 0.5, ctx.W - 1, 4, rx=2, fill="url(#edge)"))
-    desc = f"{p['name']} (@{m['login']}). {p['headline']}. {p['tagline']} Focus: {', '.join(p['focus_areas'])}."
-    return finish(ctx, h, f"{p['name']}: engineering profile", desc, parts, extra)
+    p = m["profile"]
+    c = ctx.c
+    h = 250
+    anim_css = (
+        "@keyframes flow{to{stroke-dashoffset:-24}}"
+        "@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}"
+        "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}"
+        ".flow{stroke-dasharray:4 8;animation:flow 1.6s linear infinite}"
+        ".pulse{animation:pulse 3.2s ease-in-out infinite}"
+        ".p2{animation-delay:-1.1s}.p3{animation-delay:-2.2s}"
+        ".cursor{animation:blink 1.1s step-end infinite}"
+        + REDUCED
+    )
+    parts = [
+        el("defs", [
+            el("linearGradient", [
+                el("stop", None, offset="0", stop_color=c["accent"]),
+                el("stop", None, offset="1", stop_color=c["accent_alt"]),
+            ], id="edge", x1="0", y1="0", x2="1", y2="0"),
+            el("pattern", [circle(1, 1, 1, fill=c["border"])], id="dots", width="16", height="16",
+               patternUnits="userSpaceOnUse"),
+        ]),
+        rect(0.5, 0.5, W - 1, h - 1, rx=16, fill=c["surface"], stroke=c["border"]),
+        rect(W - 330, 1, 329, h - 2, fill="url(#dots)", opacity="0.55"),
+        rect(0.5, 0.5, W - 1, 3, rx=1.5, fill="url(#edge)"),
+    ]
+    login = m["login"]
+    org = p["organization"]["short_name"]
+    prompt = f"~/{login}"
+    parts.append(text(PAD + 8, 58, prompt, class_="mono ac", font_size=13))
+    parts.append(text(PAD + 8 + text_width(prompt, 13, mono=True) + 8, 58, f"@{login} · {org}", class_="mono sb", font_size=13))
+    cursor_x = PAD + 8 + text_width(p["name"], 46, 600) + 10
+    parts.append(text(PAD + 6, 116, p["name"], class_="tx b", font_size=46, letter_spacing="-0.02em"))
+    parts.append(rect(cursor_x, 82, 4, 38, rx=1, fill=c["accent"], class_="anim cursor"))
+    parts.append(text(PAD + 8, 150, p["headline"], class_="mu", font_size=18))
+    parts.append(text(PAD + 8, 176, p["tagline"], class_="sb", font_size=14.5))
+    x = PAD + 8
+    for area in p["focus_areas"]:
+        parts.append(pill(ctx, x, 200, area, tone="text", size=11))
+        x += pill_width(area, 11) + 8
+
+    # Conceptual system graph (decorative): clients -> services -> data.
+    nodes = {
+        "c1": (650, 70), "c2": (720, 70), "c3": (790, 70),
+        "s1": (680, 130), "s2": (760, 130),
+        "d1": (650, 190), "d2": (720, 190), "d3": (790, 190),
+    }
+    edges = [("c1", "s1"), ("c2", "s1"), ("c2", "s2"), ("c3", "s2"), ("s1", "s2"),
+             ("s1", "d1"), ("s1", "d2"), ("s2", "d2"), ("s2", "d3")]
+    graph = []
+    for a, b in edges:
+        (x1, y1), (x2, y2) = nodes[a], nodes[b]
+        graph.append(line(x1, y1, x2, y2, stroke=c["border"], stroke_width=1.4))
+        graph.append(line(x1, y1, x2, y2, stroke="url(#edge)", stroke_width=1.6, class_="flow", opacity="0.9"))
+    for i, (key, (nx, ny)) in enumerate(sorted(nodes.items())):
+        tone = c["accent_alt"] if key.startswith("s") else c["accent"]
+        size = 18 if key.startswith("s") else 14
+        graph.append(rect(nx - size / 2, ny - size / 2, size, size, rx=4, fill=c["surface"], stroke=tone, stroke_width=1.6))
+        graph.append(rect(nx - 3, ny - 3, 6, 6, rx=1.5, fill=tone, class_=f"pulse p{i % 3 + 1}"))
+    parts.append(g(graph, class_="anim"))
+    desc = f"{p['name']} (@{login}). {p['headline']}. {p['tagline']} Focus: {', '.join(p['focus_areas'])}."
+    return document(W, h, f"{p['name']} — engineering profile", desc, parts, css(ctx, anim_css))
 
 
-# --- Overview --------------------------------------------------------------------------------
+# --- Executive overview ----------------------------------------------------------------------
 
 def overview(m: dict, ctx: Ctx) -> str:
-    pt, as_of, ytd = m["public_totals"], m["as_of"], m["ytd"]
+    pt = m["public_totals"]
+    as_of = m["as_of"]
+    ytd = m["ytd"]
     years = dict(m["years"])
+    prev = as_of.year - 1
     first = m["years"][0][0] if m["years"] else as_of.year
-    parts, y = head(ctx, "Overview", f"GitHub data as of {fmt_date(as_of)} (UTC)")
-    parts.append(label(ctx.P, y + 10, "All contributions"))
-    nt, y = note(ctx, y + 32, "Public and anonymous private activity, as counted on the GitHub contribution calendar.")
-    parts.append(nt)
-    y += 16
-    tiles = [
-        ("Lifetime", fmt_int(m["lifetime"]), f"{first} – {as_of.year}"),
-        (f"{as_of.year} so far", fmt_int(ytd["current"]), f"Jan 1 – {fmt_date(as_of, False)}"),
-        ("Last 365 days", fmt_int(m["total365"]), "rolling window"),
-        ("Active days", fmt_int(m["consistency"]["active_days"]), "in the last 365"),
+    start365 = m["last365"][0][0]
+    rows = [
+        ("Contributions · all repositories (private work as anonymous counts)", [
+            ("Total contributions", fmt_int(m["lifetime"]), f"{first} – {as_of.year}", "LIFETIME"),
+            (f"{as_of.year} contributions", fmt_int(ytd["current"]), f"Jan 1 – {fmt_date(as_of, False)}", "YTD"),
+            (f"{prev} contributions", fmt_int(years.get(prev, 0)), "Jan 1 – Dec 31", "CALENDAR"),
+            ("Last 365 days", fmt_int(m["total365"]), f"since {fmt_date(start365)}", "ROLLING"),
+        ]),
+        ("Pull requests, reviews and issues · public repositories", [
+            ("Pull requests opened", fmt_int(pt["pull_requests_opened"]), "authored, public", "LIFETIME"),
+            ("Pull requests merged", fmt_int(pt["pull_requests_merged"]), "authored, public", "LIFETIME"),
+            ("Pull requests reviewed", fmt_int(pt["pull_requests_reviewed"]), "others' PRs, public", "LIFETIME"),
+            ("Issues opened", fmt_int(pt["issues_opened"]), "authored, public", "LIFETIME"),
+        ]),
+        ("Public footprint", [
+            ("Public repositories", fmt_int(pt["public_repositories"]), "owned", "NOW"),
+            ("Stars received", fmt_int(pt["stars"]), "on owned public repos", "NOW"),
+            ("Followers", fmt_int(pt["followers"]), "GitHub followers", "NOW"),
+            ("Open source", fmt_int(pt["open_source_repositories"]), "external repos contributed to", "LIFETIME"),
+        ]),
     ]
-    cols = ctx.columns(4, 2, 2)
-    th = 112
-    for i, x, w in grid(ctx, 4, cols):
-        t, v, sub = tiles[i]
-        parts.append(tile(ctx, x, y + (i // cols) * (th + 12), w, th, t, v, sub))
-    y += math.ceil(4 / cols) * (th + 12) + 22
-    parts.append(label(ctx.P, y, "Public repositories · all time"))
-    facts = [
-        (pt["pull_requests_opened"], "pull requests opened"),
-        (pt["pull_requests_merged"], "pull requests merged"),
-        (pt["pull_requests_reviewed"], "pull requests reviewed"),
-        (pt["issues_opened"], "issues opened"),
-        (pt["public_repositories"], "public repository" if pt["public_repositories"] == 1 else "public repositories"),
-        (pt["followers"], "follower" if pt["followers"] == 1 else "followers"),
-    ]
-    cols = ctx.columns(3, 3, 2)
-    y += 16
-    cell_w = (ctx.inner - 16 * (cols - 1)) / cols
-    row_h = 54 + 17 * max(len(wrap(lab, cell_w, T_SMALL)[:2]) - 1 for _, lab in facts) + 8
-    for i, x, w in grid(ctx, len(facts), cols, gap=16):
-        yy = y + (i // cols) * row_h
-        v, lab = facts[i]
-        parts.append(text(x, yy + 26, fmt_int(v), class_="tx b", font_size=22))
-        for j, ln in enumerate(wrap(lab, w, T_SMALL)[:2]):
-            parts.append(text(x, yy + 46 + j * 17, ln, class_="sb", font_size=T_SMALL))
-    y += math.ceil(len(facts) / cols) * row_h + 16
-    nt, y = note(ctx, y, "Most engineering work happens in private repositories, which GitHub exposes only as "
-                         "anonymous daily counts. Pull requests and reviews there are therefore not counted above.")
-    parts.append(nt)
-    desc = (f"All contributions: {m['lifetime']} lifetime, {ytd['current']} in {as_of.year} so far, {m['total365']} in "
-            f"the last 365 days. Public repositories only: {pt['pull_requests_opened']} pull requests opened, "
-            f"{pt['pull_requests_merged']} merged.")
-    return finish(ctx, y + 26, "Overview", desc, parts)
+    tw, th, gap = (W - 2 * PAD - 3 * 12) / 4, 96, 12
+    h = 64 + len(rows) * (26 + th + 18) + 30
+    parts = frame(ctx, h, "Engineering overview", f"GitHub data as of {fmt_date(as_of)}")
+    y = 64
+    for heading, tiles in rows:
+        parts.append(label(PAD, y + 18, heading))
+        y += 28
+        for i, (t, v, sub, scope) in enumerate(tiles):
+            parts.append(tile(ctx, PAD + i * (tw + gap), y, tw, th, t, v, sub, scope))
+        y += th + 18
+    parts.append(note(h - 16, "Public counts: GitHub search with is:public. Private-repository work appears only as anonymous daily counts."))
+    desc = (f"Lifetime contributions {m['lifetime']}, {as_of.year} year to date {ytd['current']}, last 365 days {m['total365']}; "
+            f"public pull requests opened {pt['pull_requests_opened']}, merged {pt['pull_requests_merged']}.")
+    return document(W, h, "Engineering overview", desc, parts, css(ctx))
 
 
-# --- Public engineering activity -------------------------------------------------------------
+# --- Engineering analytics -------------------------------------------------------------------
 
 def engineering(m: dict, ctx: Ctx) -> str:
-    c, br, pt = ctx.c, m["breakdown"], m["public_totals"]
-    parts, y = head(ctx, "Engineering activity", "Typed activity is available for public repositories only")
+    c = ctx.c
+    h = 470
+    parts = frame(ctx, h, "Engineering analytics", "Typed activity: public repositories only")
+    # Contribution type breakdown (last 365 days).
+    br = m["breakdown"]
     segments = [("commits", "Commits", c["accent"]), ("pull_requests", "Pull requests", c["accent_alt"]),
-                ("reviews", "Code reviews", c["positive"]), ("issues", "Issues", c["tier_gold"]),
-                ("undisclosed", "Private, type undisclosed", c["subtle"])]
+                ("reviews", "Code reviews", c["positive"]), ("issues", "Issues", c["muted"]),
+                ("undisclosed", "Private / type not disclosed", c["heat"][1])]
     total = sum(br.values())
-    parts.append(label(ctx.P, y + 10, "Composition · last 365 days"))
-    bx, by, bw, bh = ctx.P, y + 26, ctx.inner, 16
-    parts.append(el("defs", [el("clipPath", [rect(bx, by, bw, bh, rx=8)], id="bar")]))
+    parts.append(label(PAD, 84, "Contribution types · last 365 days"))
+    parts.append(text(W - PAD, 84, f"{fmt_int(total)} total", class_="mono mu", font_size=11, text_anchor="end"))
+    bx, by, bw, bh = PAD, 96, W - 2 * PAD, 16
     parts.append(rect(bx, by, bw, bh, rx=8, fill=c["heat"][0]))
     if total:
-        widths = [(max(br[k] / total * bw, 4.0) if br[k] else 0.0, col) for k, _, col in segments]
-        scale, x, bars = bw / sum(w for w, _ in widths), bx, []
-        for w, col in widths:
+        widths = [(k, max(br[k] / total * bw, 4.0) if br[k] else 0.0, col) for k, _, col in segments]
+        scale = bw / sum(w for _, w, _ in widths)
+        x = bx
+        clip = el("clipPath", [rect(bx, by, bw, bh, rx=8)], id="bar")
+        bars = []
+        for _, w, col in widths:
             if w:
                 bars.append(rect(x, by, w * scale, bh, fill=col))
                 x += w * scale
+        parts.append(el("defs", [clip]))
         parts.append(g(bars, clip_path="url(#bar)"))
-    y = by + bh + 30
-    cols = ctx.columns(3, 2, 1)
-    for i, x, w in grid(ctx, len(segments), cols, gap=16):
-        key, name, col = segments[i]
-        share = f" · {br[key] / total * 100:.1f}%" if total and br[key] else ""
-        yy = y + (i // cols) * 26
-        parts.append(rect(x, yy - 11, 12, 12, rx=3, fill=col))
-        parts.append(text(x + 20, yy, f"{name}: {fmt_int(br[key])}{share}", class_="mu", font_size=T_SMALL))
-    y += math.ceil(len(segments) / cols) * 26 + 18
+    lx = PAD
+    for key, name, col in segments:
+        value = br[key]
+        share = f" · {value / total * 100:.1f}%" if total and value else ""
+        item = f"{name} {fmt_int(value)}{share}"
+        parts.append(rect(lx, 128, 10, 10, rx=2, fill=col))
+        parts.append(text(lx + 16, 137, item, class_="mu", font_size=11.5))
+        lx += 16 + text_width(item, 11.5) + 22
 
-    # Public activity table: counts are text, so nothing depends on colour or bubble size.
-    lifetime_commits = sum(int(v.get("commits", 0)) for v in m.get("public_activity", {}).values())
-    rows = [("Commits", sum(m["public_by_month"]["commits"].values()), lifetime_commits),
-            ("Pull requests opened", sum(m["public_by_month"]["pull_requests"].values()), pt["pull_requests_opened"]),
-            ("Pull requests reviewed", sum(m["public_by_month"]["reviews"].values()), pt["pull_requests_reviewed"]),
-            ("Issues opened", sum(m["public_by_month"]["issues"].values()), pt["issues_opened"]),
-            ("External repositories", None, pt["open_source_repositories"])]
-    col2, col3 = ctx.W - ctx.P - (130 if not ctx.narrow else 92), ctx.W - ctx.P
-    parts.append(label(ctx.P, y, "Public repositories"))
-    if ctx.narrow:
-        y += 26
-    parts.append(text(col2, y, "12 months", class_="sb", font_size=T_SMALL, text_anchor="end"))
-    parts.append(text(col3, y, "all time", class_="sb", font_size=T_SMALL, text_anchor="end"))
-    y += 12
-    for name, last12, lifetime in rows:
-        parts.append(line(ctx.P, y, ctx.W - ctx.P, y, stroke=c["border"]))
-        y += 26
-        parts.append(text(ctx.P, y, name, class_="tx", font_size=T_BODY))
-        parts.append(text(col2, y, "—" if last12 is None else fmt_int(last12), class_="mono mu", font_size=T_BODY, text_anchor="end"))
-        parts.append(text(col3, y, fmt_int(lifetime), class_="mono tx", font_size=T_BODY, text_anchor="end"))
-        y += 12
-    parts.append(line(ctx.P, y, ctx.W - ctx.P, y, stroke=c["border"]))
+    # Public activity matrix by month.
+    by_month = m["public_by_month"]
+    months = [k for k, _ in m["monthly"]]
+    parts.append(label(PAD, 176, "Public activity by month"))
+    gx, gy, row_h = PAD + 120, 196, 30
+    col_w = (W - PAD - 70 - gx) / 12
+    peak = max([v for kind in by_month.values() for v in kind.values()] + [20])
+    for j, key in enumerate(months):
+        parts.append(text(gx + j * col_w + col_w / 2, gy + 4 * row_h + 4, MONTHS[int(key[5:]) - 1], class_="sb",
+                          font_size=10.5, text_anchor="middle"))
+    for i, (kind, name) in enumerate(KINDS):
+        cy = gy + i * row_h
+        parts.append(text(PAD, cy + 4, name, class_="mu", font_size=12))
+        parts.append(line(gx, cy, gx + 12 * col_w, cy, stroke=c["border"], stroke_dasharray="1 5"))
+        row_total = 0
+        for j, key in enumerate(months):
+            v = by_month[kind][key]
+            row_total += v
+            cx = gx + j * col_w + col_w / 2
+            if v:
+                parts.append(circle(cx, cy, 3.5 + 7 * math.sqrt(v / peak), fill=segments[i][2], opacity="0.9"))
+            else:
+                parts.append(circle(cx, cy, 1.6, fill=c["border"]))
+        parts.append(text(W - PAD, cy + 4, fmt_int(row_total), class_="mono tx", font_size=12, text_anchor="end"))
+    parts.append(text(W - PAD, gy - 18, "12-mo total", class_="sb", font_size=10.5, text_anchor="end"))
+
+    # Languages / open source.
+    ly = 352
+    parts.append(label(PAD, ly, "Public repository languages"))
     langs = m["languages"]["items"]
     if langs:
         total_bytes = sum(x["bytes"] for x in langs) or 1
-        summary = ", ".join(f"{i['name']} {i['bytes'] / total_bytes * 100:.0f}%" for i in langs[:5])
-        nt, y = note(ctx, y + 30, f"Languages in owned public repositories: {summary}. Not a measure of proficiency.")
+        x = PAD
+        for item in langs[:6]:
+            share = item["bytes"] / total_bytes
+            entry = f"{item['name']} {share * 100:.0f}%"
+            parts.append(rect(x, ly + 14, 10, 10, rx=2, fill=item["color"]))
+            parts.append(text(x + 16, ly + 23, entry, class_="mu", font_size=12))
+            x += 16 + text_width(entry, 12) + 22
+        parts.append(note(ly + 46, "Share of bytes in owned public, non-fork repositories. Not a measure of proficiency."))
     else:
-        nt, y = note(ctx, y + 30, "Languages: not enough public source code to report (this profile repository is excluded).")
-    parts.append(nt)
-    desc = (f"Last 365 days: {total} contributions, of which {br['undisclosed']} are private with undisclosed type. "
-            f"Public repositories: {pt['pull_requests_opened']} pull requests opened, {pt['pull_requests_reviewed']} reviewed.")
-    return finish(ctx, y + 26, "Engineering activity", desc, parts)
+        parts.append(unavailable(ctx, PAD, ly + 12, W - 2 * PAD, 56, "Not enough public source code to report",
+                                 "Language share is computed from owned public non-fork repositories (this profile repository is excluded)."))
+    parts.append(note(h - 14, "Bubble area ∝ monthly count. Private-repository activity is excluded here because GitHub does not disclose its type."))
+    desc = (f"Contribution type breakdown for the last 365 days ({total} total, {br['undisclosed']} private with undisclosed type) "
+            f"and public activity by month.")
+    return document(W, h, "Engineering analytics", desc, parts, css(ctx))

@@ -8,7 +8,7 @@ _ESCAPES = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}
 
 # Average advance widths (em) for a system UI sans-serif; used for layout only.
 _NARROW = set("iljI.,:;'|!()[]{} ")
-_WIDE = set("MWmw@%→")
+_WIDE = set("MWmw@%")
 
 
 def esc(value: object) -> str:

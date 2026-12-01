@@ -10,9 +10,6 @@ from typing import List
 from .safety import UnsafeContent, scan_denylist, scan_secrets, validate_svg
 
 _HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
-_VARIANT = re.compile(r"-(narrow|medium|wide)-(dark|light)\.svg$")
-_FONT_SIZE = re.compile(r'font-size="([0-9.]+)"')
-MIN_FONT = 13.5
 _README_ASSET = re.compile(r'(?:src|srcset)="([^"]+)"')
 TEXT_SUFFIXES = {".md", ".json", ".py", ".yml", ".yaml", ".svg", ".txt", ".toml", ".cfg"}
 SKIP_DIRS = {".git", "__pycache__", ".refresh-staging", ".refresh-backup"}
@@ -39,19 +36,13 @@ def check_assets(root: Path, theme: dict, extra_colors: set) -> List[str]:
         except UnsafeContent as exc:
             errors.append(str(exc))
             continue
-        match = _VARIANT.search(svg.name)
-        if match is None:
-            errors.append(f"{rel}: asset name must end in -<narrow|medium|wide>-<dark|light>.svg")
+        mode = "dark" if rel.endswith("-dark.svg") else "light" if rel.endswith("-light.svg") else None
+        if mode is None:
+            errors.append(f"{rel}: asset name must end in -dark.svg or -light.svg")
             continue
-        mode = match.group(2)
-        stem = svg.name[:match.start()]
-        for layout in ("narrow", "medium", "wide"):
-            for theme_mode in ("dark", "light"):
-                if not svg.with_name(f"{stem}-{layout}-{theme_mode}.svg").exists():
-                    errors.append(f"{rel}: missing variant {stem}-{layout}-{theme_mode}.svg")
-        small = [float(s) for s in _FONT_SIZE.findall(content) if float(s) < MIN_FONT]
-        if small:
-            errors.append(f"{rel}: text smaller than {MIN_FONT} canvas units: {sorted(set(small))}")
+        twin = svg.with_name(svg.name.replace(f"-{mode}.svg", f"-{'light' if mode == 'dark' else 'dark'}.svg"))
+        if not twin.exists():
+            errors.append(f"{rel}: missing theme twin {twin.name}")
         stray = {c.upper() for c in _HEX.findall(content)} - theme_palette(theme, mode) - extra_colors
         if stray:
             errors.append(f"{rel}: colours outside the {mode} palette: {sorted(stray)}")

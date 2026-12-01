@@ -80,13 +80,12 @@ class InputSanitisationTests(unittest.TestCase):
 
 class PathTests(unittest.TestCase):
     def test_valid_path(self):
-        p = safe_output_path(ROOT, "assets/contributions/heatmap-narrow-dark.svg")
+        p = safe_output_path(ROOT, "assets/contributions/heatmap-dark.svg")
         self.assertTrue(str(p).startswith(str((ROOT / "assets").resolve())))
 
     def test_traversal_and_unexpected_names_rejected(self):
-        for bad in ("assets/../README.md", "../assets/x/y-wide-dark.svg", "/etc/passwd", "assets/x/y.svg",
-                    "assets/x/../../y-wide-dark.svg", "assets/x/Y-wide-dark.svg", "assets/x/y-dark.svg",
-                    "assets/x/y-huge-dark.svg"):
+        for bad in ("assets/../README.md", "../assets/x/y-dark.svg", "/etc/passwd", "assets/x/y.svg",
+                    "assets/x/../../y-dark.svg", "assets/x/Y-dark.svg"):
             with self.assertRaises(UnsafeContent, msg=bad):
                 safe_output_path(ROOT, bad)
 

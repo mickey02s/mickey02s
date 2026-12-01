@@ -35,10 +35,7 @@
         "#124682",
         "#2A6FC0",
         "#5D9EE0"
-      ],
-      "tier_gold": "#E3B341",
-      "tier_silver": "#B1BAC4",
-      "tier_bronze": "#D29A6A"
+      ]
     },
     "light": {
       "surface": "#F6F8FA",
@@ -71,10 +68,7 @@
         "#5A9AE6",
         "#2470C8",
         "#0550AE"
-      ],
-      "tier_gold": "#9A6700",
-      "tier_silver": "#59636E",
-      "tier_bronze": "#8A5A2B"
+      ]
     }
   }
 }

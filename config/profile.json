@@ -15,171 +15,26 @@
     "url": "https://github.com/Innovio-tech",
     "summary": "Engineering digital products."
   },
+  "technologies": [
+    {"discipline": "Backend", "icon": "server", "items": ["Java", "Spring Boot", "Spring WebFlux", "Reactive programming", "R2DBC", "REST APIs", "OpenAPI"]},
+    {"discipline": "Data", "icon": "database", "items": ["PostgreSQL", "pgvector", "Redis", "Liquibase"]},
+    {"discipline": "Frontend", "icon": "window", "items": ["TypeScript", "React", "Next.js"]},
+    {"discipline": "Mobile", "icon": "phone", "items": ["Swift", "SwiftUI", "Kotlin", "Android"]},
+    {"discipline": "Infrastructure", "icon": "stack", "items": ["Docker", "GitHub Actions", "Linux", "Nginx", "Object storage"]},
+    {"discipline": "Quality", "icon": "check", "items": ["Testcontainers", "Integration testing", "Automated quality gates"]},
+    {"discipline": "Security", "icon": "shield", "items": ["DevSecOps", "Supply chain security", "AuthN / AuthZ", "SBOM", "Vulnerability management", "Security automation"]},
+    {"discipline": "AI engineering", "icon": "spark", "items": ["Agent orchestration", "Claude Code", "n8n", "Workflow automation", "AI-assisted engineering"]}
+  ],
   "products": [
-    {
-      "name": "Marketly",
-      "domain": "Digital Marketplace",
-      "glyph": "market"
-    },
-    {
-      "name": "Kinoria",
-      "domain": "Family Management",
-      "glyph": "family"
-    },
-    {
-      "name": "GoLux",
-      "domain": "Mobility",
-      "glyph": "mobility"
-    }
+    {"name": "Marketly", "domain": "Digital Marketplace", "glyph": "market"},
+    {"name": "Kinoria", "domain": "Family Management", "glyph": "family"},
+    {"name": "GoLux", "domain": "Mobility", "glyph": "mobility"}
   ],
   "milestones": {
-    "lifetime_contributions": [
-      100,
-      500,
-      1000,
-      2500,
-      5000,
-      10000
-    ],
-    "rolling_year_contributions": [
-      100,
-      500,
-      1000,
-      2500,
-      5000
-    ],
-    "longest_streak_days": [
-      7,
-      14,
-      30,
-      60,
-      100
-    ],
-    "active_years": [
-      1,
-      3,
-      5,
-      7,
-      10
-    ]
-  },
-  "stack": [
-    {
-      "group": "Backend",
-      "items": [
-        {
-          "label": "Java",
-          "icon": "openjdk"
-        },
-        {
-          "label": "Spring Boot",
-          "icon": "springboot"
-        },
-        {
-          "label": "Spring WebFlux",
-          "icon": "spring"
-        },
-        {
-          "label": "R2DBC",
-          "glyph": "stream"
-        },
-        {
-          "label": "REST · OpenAPI",
-          "glyph": "api"
-        }
-      ]
-    },
-    {
-      "group": "Data",
-      "items": [
-        {
-          "label": "PostgreSQL",
-          "icon": "postgresql"
-        },
-        {
-          "label": "pgvector",
-          "glyph": "vector"
-        },
-        {
-          "label": "Redis",
-          "icon": "redis"
-        },
-        {
-          "label": "Liquibase",
-          "icon": "liquibase"
-        }
-      ]
-    },
-    {
-      "group": "Clients",
-      "items": [
-        {
-          "label": "Swift / SwiftUI",
-          "icon": "swift"
-        },
-        {
-          "label": "Kotlin / Android",
-          "icon": "kotlin"
-        },
-        {
-          "label": "TypeScript",
-          "icon": "typescript"
-        },
-        {
-          "label": "React",
-          "icon": "react"
-        },
-        {
-          "label": "Next.js",
-          "icon": "nextdotjs"
-        }
-      ]
-    },
-    {
-      "group": "Delivery",
-      "items": [
-        {
-          "label": "Docker",
-          "icon": "docker"
-        },
-        {
-          "label": "GitHub Actions",
-          "icon": "githubactions"
-        },
-        {
-          "label": "Testcontainers",
-          "glyph": "container"
-        },
-        {
-          "label": "Linux",
-          "icon": "linux"
-        },
-        {
-          "label": "NGINX",
-          "icon": "nginx"
-        }
-      ]
-    },
-    {
-      "group": "Practice",
-      "items": [
-        {
-          "label": "Software architecture",
-          "glyph": "layers"
-        },
-        {
-          "label": "DevSecOps",
-          "glyph": "shield"
-        },
-        {
-          "label": "n8n automation",
-          "icon": "n8n"
-        },
-        {
-          "label": "AI-assisted engineering",
-          "glyph": "spark"
-        }
-      ]
-    }
-  ]
+    "lifetime_contributions": [100, 500, 1000, 2500, 5000, 10000],
+    "rolling_year_contributions": [100, 500, 1000, 2500, 5000],
+    "longest_streak_days": [7, 14, 30, 60, 100],
+    "active_years": [1, 3, 5, 7, 10],
+    "public_merged_pull_requests": [1, 10, 50, 100]
+  }
 }

@@ -64,9 +64,10 @@ def build(metrics: dict, profile: dict) -> dict:
     active_years = sum(1 for _, t in years if t > 0)
     milestones = [
         _milestone(ms_cfg.get("lifetime_contributions", []), lifetime, "Lifetime contributions", "total"),
-        _milestone(ms_cfg.get("rolling_year_contributions", []), total365, "Last 365 days", "total"),
+        _milestone(ms_cfg.get("rolling_year_contributions", []), total365, "Rolling 365 days", "total"),
         _milestone(ms_cfg.get("longest_streak_days", []), streak["longest"], "Longest streak", "days"),
         _milestone(ms_cfg.get("active_years", []), active_years, "Active years", "years"),
+        _milestone(ms_cfg.get("public_merged_pull_requests", []), pt["pull_requests_merged"], "Public merged PRs", "merged"),
     ]
 
     return {
@@ -92,7 +93,6 @@ def build(metrics: dict, profile: dict) -> dict:
         "public_totals": pt,
         "breakdown": {**{k: breakdown[k] for k, _ in KINDS}, "undisclosed": max(0, total365 - public_365)},
         "public_by_month": by_month,
-        "public_activity": activity,
         "languages": metrics["languages"],
         "open_source": metrics.get("open_source_repositories", []),
         "achievements": metrics["achievements"],

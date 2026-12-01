@@ -3,278 +3,188 @@
 from __future__ import annotations
 
 import math
+from typing import List
 
-from .components import (T_BODY, T_LABEL, T_LEAD, T_SMALL, T_TITLE, Ctx, bar_track, brand_icon, finish, glyph, grid,
-                         head, label, note, wrap)
+from .components import PAD, W, Ctx, bar_track, css, frame, icon, label, note, pill, pill_width
 from .model import fmt_int
-from .svg import g, line, polygon, rect, text, text_width
+from .svg import document, el, g, line, num, path, polygon, rect, text, text_width
 
 REDUCED = "@media (prefers-reduced-motion:reduce){.anim,.anim *{animation:none!important}}"
-TIER_TONE = {"gold": "tier_gold", "silver": "tier_silver", "bronze": "tier_bronze", "default": "accent"}
 
 
-def _tier(item: dict) -> str:
-    name = item.get("tier_name") or item.get("tier_color") or "default"
-    return name if name in TIER_TONE else "default"
+def _hexagon(cx: float, cy: float, r: float) -> List[tuple]:
+    return [(cx + r * math.cos(math.radians(60 * i - 90)), cy + r * math.sin(math.radians(60 * i - 90))) for i in range(6)]
+
+
+def _monogram(name: str) -> str:
+    words = [w for w in name.replace("-", " ").split() if w]
+    return (words[0][0] + (words[1][0] if len(words) > 1 else words[0][1:2])).upper()
 
 
 # --- Achievements ----------------------------------------------------------------------------
 
 def achievements(m: dict, ctx: Ctx) -> str:
-    c, P = ctx.c, ctx.P
+    c = ctx.c
     ach = m["achievements"]
-    items = list(ach["items"]) if ach.get("available") else []
-    parts, y = head(ctx, "Achievements", "Official GitHub achievements, then custom portfolio milestones")
-    parts.append(label(P, y + 10, "Official · issued by GitHub"))
-    y += 26
+    items = ach["items"] if ach.get("available") else []
+    h = 420
+    parts = frame(ctx, h, "Achievements", "Official GitHub achievements and verified portfolio milestones")
+    parts.append(label(PAD, 84, "Official GitHub achievements"))
+    parts.append(pill(ctx, W - PAD, 71, "SOURCE: PUBLIC GITHUB PROFILE", anchor="end", size=9.5))
     if items:
-        order = {"gold": 0, "silver": 1, "bronze": 2, "default": 3}
-        items.sort(key=lambda i: (order[_tier(i)], -i["tier"]))
-        hero, rest = items[0], items[1:]
-        tier, tone = _tier(hero), TIER_TONE[_tier(hero)]
-        hero_w = ctx.inner * 0.5 if ctx.wide else ctx.inner
-        hero_lines = wrap(hero.get("description", ""), hero_w - 40, T_BODY)
-        hero_h = 132 + 22 * len(hero_lines)
-        parts.append(rect(P, y, hero_w, hero_h, rx=14, fill=c["surface_alt"], stroke=c[tone], stroke_width=1.5))
-        tier_txt = f"{tier.upper()} TIER" if tier != "default" else (f"TIER x{hero['tier']}" if hero["tier"] > 1 else "UNLOCKED")
-        parts.append(text(P + 20, y + 32, tier_txt, class_="mono b", fill=c[tone], font_size=T_SMALL, letter_spacing="0.08em"))
-        parts.append(text(P + 20, y + 72, hero["name"], class_="tx b", font_size=32, letter_spacing="-0.01em"))
-        for i, ln in enumerate(hero_lines):
-            parts.append(text(P + 20, y + 102 + i * 22, ln, class_="mu", font_size=T_BODY))
-        parts.append(text(P + 20, y + hero_h - 20, "Shown on github.com/" + m["login"], class_="sb", font_size=T_SMALL))
-        if ctx.wide:
-            lx, lw, ly = P + hero_w + 24, ctx.inner - hero_w - 24, y
-        else:
-            lx, lw, ly = P, ctx.inner, y + hero_h + 16
-        row_h = 62 if ctx.wide else 80
-        for i, item in enumerate(rest):
-            yy = ly + i * row_h
-            tname = _tier(item)
-            parts.append(text(lx, yy + 22, item["name"], class_="tx b", font_size=T_LEAD))
-            badge = "Unlocked" if tname == "default" else tname.capitalize() + (f" · x{item['tier']}" if item["tier"] > 1 else "")
-            parts.append(text(lx + lw, yy + 22, badge, class_="mono", fill=c["muted" if tname == "default" else TIER_TONE[tname]],
-                              font_size=T_SMALL, text_anchor="end"))
-            desc = item.get("description", "")
-            for j, ln in enumerate(wrap(desc, lw, T_SMALL)[:2] if desc else []):
-                parts.append(text(lx, yy + 44 + j * 18, ln, class_="sb", font_size=T_SMALL))
-            parts.append(line(lx, yy + row_h - 4, lx + lw, yy + row_h - 4, stroke=c["border"]))
-        y = max(y + hero_h, ly + len(rest) * row_h) + 12 if ctx.wide else ly + len(rest) * row_h + 6
-        nt, y = note(ctx, y + 8, "Tiers and descriptions are read from the public profile. GitHub does not publish tier "
-                                 "thresholds, and achievements can include private work, so no count is inferred from a tier.")
-        parts.append(nt)
+        tw = (W - 2 * PAD - 3 * 12) / 4
+        for i, item in enumerate(items[:4]):
+            x, y = PAD + i * (tw + 12), 96
+            tier = item["tier"]
+            tone = c["accent_alt"] if tier > 1 else c["accent"]
+            parts.append(rect(x, y, tw, 92, rx=10, fill=c["surface_alt"], stroke=c["border"]))
+            parts.append(polygon(_hexagon(x + 40, y + 46, 26), fill=c["surface"], stroke=tone, stroke_width=1.8))
+            parts.append(text(x + 40, y + 51, _monogram(item["name"]), class_="mono b", fill=tone, font_size=14, text_anchor="middle"))
+            parts.append(text(x + 78, y + 42, item["name"], class_="tx b", font_size=14 if len(item["name"]) < 16 else 12.5))
+            parts.append(text(x + 78, y + 62, f"Tier x{tier}" if tier > 1 else "Unlocked", class_="mu", font_size=12))
     else:
-        nt, y = note(ctx, y + 10, "Unavailable: achievements could not be read from the public profile at refresh time.")
-        parts.append(nt)
-    y += 40
-    parts.append(label(P, y, "Custom milestones"))
-    y += 18
+        parts.append(text(PAD, 130, "Unavailable — achievements could not be read from the public profile at refresh time.",
+                          class_="sb", font_size=12))
+    parts.append(label(PAD, 226, "Portfolio milestones · computed from contribution data"))
+    parts.append(pill(ctx, W - PAD, 213, "CUSTOM · NOT ISSUED BY GITHUB", anchor="end", size=9.5))
     ms = m["milestones"]
-    cols = ctx.columns(4, 2, 1)
-    mh = 112
-    for i, x, w in grid(ctx, len(ms), cols):
-        item = ms[i]
-        yy = y + (i // cols) * (mh + 12)
-        parts.append(rect(x, yy, w, mh, rx=12, fill=c["surface_alt"], stroke=c["border"]))
-        parts.append(text(x + 16, yy + 26, item["label"], class_="mu", font_size=T_BODY))
-        parts.append(text(x + 16, yy + 58, fmt_int(item["current"]), class_="tx b", font_size=26))
-        parts.append(text(x + 22 + text_width(fmt_int(item["current"]), 26, 600), yy + 58, item["unit"], class_="sb", font_size=T_SMALL))
-        parts.append(bar_track(ctx, x + 16, yy + 74, w - 32, 6, item["progress"]))
-        nxt = f"next milestone {fmt_int(item['next'])}" if item["next"] else "all milestones reached"
-        parts.append(text(x + 16, yy + 100, nxt, class_="sb", font_size=T_SMALL))
-    y += math.ceil(len(ms) / cols) * (mh + 12) + 10
-    nt, y = note(ctx, y, "Milestones are fixed thresholds over the contribution data on this page. They are not GitHub badges.")
-    parts.append(nt)
-    names = ", ".join(f"{i['name']} ({_tier(i)})" for i in items) or "unavailable"
-    desc = f"Official GitHub achievements: {names}. Custom milestones computed from contribution data."
-    return finish(ctx, y + 26, "Achievements", desc, parts)
+    tw = (W - 2 * PAD - (len(ms) - 1) * 12) / len(ms)
+    for i, item in enumerate(ms):
+        x, y = PAD + i * (tw + 12), 238
+        parts.append(rect(x, y, tw, 136, rx=10, fill=c["surface_alt"], stroke=c["border"]))
+        parts.append(text(x + 14, y + 24, item["label"], class_="mu", font_size=12))
+        reached = item["reached"]
+        parts.append(text(x + 14, y + 58, fmt_int(item["current"]), class_="tx b", font_size=26))
+        parts.append(text(x + 14, y + 78, f"{item['unit']} · ≥ {fmt_int(reached)}" if reached else "first milestone pending",
+                          class_="sb", font_size=11))
+        parts.append(bar_track(ctx, x + 14, y + 96, tw - 28, 6, item["progress"], tone="accent"))
+        nxt = f"next {fmt_int(item['next'])} · {item['progress'] * 100:.0f}%" if item["next"] else "highest milestone reached"
+        parts.append(text(x + 14, y + 122, nxt, class_="mono sb", font_size=10.5))
+    parts.append(note(h - 16, "Milestones are thresholds over the data shown on this profile; nothing here is self-reported."))
+    names = ", ".join(f"{i['name']} (x{i['tier']})" if i["tier"] > 1 else i["name"] for i in items) or "unavailable"
+    desc = f"Official GitHub achievements: {names}. Portfolio milestones derived from contribution data."
+    return document(W, h, "Achievements", desc, parts, css(ctx))
 
 
 # --- Technology ecosystem --------------------------------------------------------------------
 
 def technologies(m: dict, ctx: Ctx) -> str:
-    c, P = ctx.c, ctx.P
-    groups = m["profile"]["stack"]
-    parts, y = head(ctx, "Technology", "Technologies and practices used in engineering work")
-    cols = ctx.columns(5, 2, 1)
-    gap = 12
-    cw = (ctx.inner - gap * (cols - 1)) / cols
-    item_cols = 2 if ctx.narrow else 1
-    iw = (cw - 28 - 10 * (item_cols - 1)) / item_cols
-    layouts = []
+    c = ctx.c
+    groups = m["profile"]["technologies"]
+    cols, gap = 4, 12
+    cw = (W - 2 * PAD - (cols - 1) * gap) / cols
+    layouts, heights = [], []
     for grp in groups:
-        rows = []
+        x, y, rows = 0.0, 0, []
         for item in grp["items"]:
-            rows.append((item, wrap(item["label"], iw - 28, T_SMALL)))
-        heights = []
-        for r in range(math.ceil(len(rows) / item_cols)):
-            chunk = rows[r * item_cols:(r + 1) * item_cols]
-            heights.append(max(len(lines) for _, lines in chunk) * 18 + 14)
-        layouts.append((rows, heights))
-    card_h = []
-    for r in range(math.ceil(len(groups) / cols)):
-        card_h.append(max(58 + sum(h) for _, h in layouts[r * cols:(r + 1) * cols]))
+            w = pill_width(item, 11)
+            if x and x + w > cw - 28:
+                x, y = 0.0, y + 26
+            rows.append((x, y, item))
+            x += w + 6
+        layouts.append(rows)
+        heights.append(y + 26)
+    row_heights = [max(heights[r * cols:(r + 1) * cols]) + 70 for r in range(math.ceil(len(groups) / cols))]
+    h = 64 + sum(row_heights) + gap * (len(row_heights) - 1) + 40
+    parts = frame(ctx, h, "Technology ecosystem", "Grouped by discipline · no proficiency scores")
     for i, grp in enumerate(groups):
-        r = i // cols
-        x = P + (i % cols) * (cw + gap)
-        yy = y + sum(card_h[:r]) + gap * r
-        rows, heights = layouts[i]
-        parts.append(rect(x, yy, cw, card_h[r], rx=12, fill=c["surface_alt"], stroke=c["border"]))
-        parts.append(text(x + 14, yy + 28, grp["group"], class_="tx b", font_size=T_LEAD))
-        iy = yy + 50
-        for k, (item, lines) in enumerate(rows):
-            ix = x + 14 + (k % item_cols) * (iw + 10)
-            row_y = iy + sum(heights[:k // item_cols])
-            if item.get("icon"):
-                parts.append(brand_icon(ctx, item["icon"], ix, row_y, 18, tone="text"))
-            else:
-                parts.append(glyph(ctx, item["glyph"], ix, row_y, 18, tone="accent"))
-            for j, ln in enumerate(lines):
-                parts.append(text(ix + 28, row_y + 14 + j * 18, ln, class_="mu", font_size=T_SMALL))
-    y += sum(card_h) + gap * (len(card_h) - 1) + 28
-    nt, y = note(ctx, y, "Listed as capabilities used in practice, not as ratings of expertise. Brand marks: Simple Icons "
-                         "(CC0); trademarks belong to their owners. Line icons are original.")
-    parts.append(nt)
-    desc = "Technology: " + "; ".join(f"{g_['group']}: {', '.join(i['label'] for i in g_['items'])}" for g_ in groups) + "."
-    return finish(ctx, y + 26, "Technology ecosystem", desc, parts)
+        r, col = divmod(i, cols)
+        x = PAD + col * (cw + gap)
+        y = 66 + sum(row_heights[:r]) + gap * r
+        parts.append(rect(x, y, cw, row_heights[r], rx=10, fill=c["surface_alt"], stroke=c["border"]))
+        parts.append(icon(ctx, grp["icon"], x + 14, y + 14, 20))
+        parts.append(text(x + 44, y + 29, grp["discipline"], class_="tx b", font_size=14))
+        for px, py, item in layouts[i]:
+            parts.append(pill(ctx, x + 14 + px, y + 50 + py, item, tone="text", size=11))
+    parts.append(note(h - 16, "Technologies used in day-to-day engineering work. Listed by discipline, not ranked."))
+    desc = "Technology ecosystem: " + "; ".join(f"{g_['discipline']}: {', '.join(g_['items'])}" for g_ in groups) + "."
+    return document(W, h, "Technology ecosystem", desc, parts, css(ctx))
 
 
 # --- Products --------------------------------------------------------------------------------
 
-PRODUCT_GLYPHS = {
-    "market": "M3 7h14l-1.5 10h-11zM7 7V5a3 3 0 0 1 6 0v2",
-    "family": "M7 6.5a2.5 2.5 0 1 0 0-.01zM14 8a2 2 0 1 0 0-.01zM2.5 17c0-3 2-5 4.5-5s4.5 2 4.5 5M11.5 13.2c.7-.7 1.5-1.2 2.5-1.2 2 0 3.5 1.8 3.5 5",
-    "mobility": "M3 13l1.8-5.2A2 2 0 0 1 6.7 6.5h6.6a2 2 0 0 1 1.9 1.3L17 13v3H3zM3 13h14M6 16v1.5M14 16v1.5M6 10.5h.01M14 10.5h.01",
-}
-
-
 def products(m: dict, ctx: Ctx) -> str:
-    from .svg import num, path
-    c, P = ctx.c, ctx.P
-    prods, org = m["profile"]["products"], m["profile"]["organization"]
-    parts, y = head(ctx, "Products", f"Digital products built at {org['short_name']}")
-    cols = ctx.columns(3, 1, 1)
-    tones = ["accent", "accent_alt", "positive"]
-    ch = 150 if cols == 3 else 96
-    for i, x, w in grid(ctx, len(prods), cols):
-        prod, tone = prods[i], tones[i % len(tones)]
-        yy = y + (i // cols) * (ch + 12)
-        parts.append(rect(x, yy, w, ch, rx=14, fill=c["surface_alt"], stroke=c["border"]))
-        parts.append(rect(x, yy + 16, 3, ch - 32, rx=1.5, fill=c[tone]))
-        ix, iy = x + 20, yy + 22
-        parts.append(rect(ix, iy, 44, 44, rx=12, fill=c["surface"], stroke=c[tone], stroke_width=1.4))
-        parts.append(path(PRODUCT_GLYPHS[prod["glyph"]], transform=f"translate({num(ix + 12)} {num(iy + 12)})",
-                          stroke=c[tone], stroke_width=1.6, stroke_linecap="round", stroke_linejoin="round", fill="none"))
-        if cols == 3:
-            parts.append(text(x + 20, yy + 96, prod["name"], class_="tx b", font_size=22))
-            parts.append(text(x + 20, yy + 122, prod["domain"], class_="mu", font_size=T_BODY))
-        else:
-            parts.append(text(x + 82, yy + 44, prod["name"], class_="tx b", font_size=22))
-            parts.append(text(x + 82, yy + 68, prod["domain"], class_="mu", font_size=T_BODY))
-    y += math.ceil(len(prods) / cols) * (ch + 12) + 16
-    nt, y = note(ctx, y, f"Built at {org['name']}. Only approved one-line descriptions are shown; public links will be "
-                         "added once published.")
-    parts.append(nt)
+    c = ctx.c
+    prods = m["profile"]["products"]
+    org = m["profile"]["organization"]
+    h = 226
+    parts = frame(ctx, h, "Products", f"Digital products built at {org['short_name']}")
+    gap = 12
+    cw = (W - 2 * PAD - gap * (len(prods) - 1)) / len(prods)
+    for i, prod in enumerate(prods):
+        x, y = PAD + i * (cw + gap), 70
+        tone = "accent" if i % 2 == 0 else "accent_alt"
+        parts.append(rect(x, y, cw, 112, rx=12, fill=c["surface_alt"], stroke=c["border"]))
+        parts.append(rect(x + 16, y + 18, 40, 40, rx=10, fill=c["surface"], stroke=c[tone]))
+        parts.append(icon(ctx, prod["glyph"], x + 26, y + 28, 20, tone=tone))
+        parts.append(text(x + 70, y + 36, prod["name"], class_="tx b", font_size=19))
+        parts.append(text(x + 70, y + 56, prod["domain"], class_="mu", font_size=13))
+        parts.append(line(x + 16, y + 76, x + cw - 16, y + 76, stroke=c["border"]))
+        parts.append(text(x + 16, y + 97, org["name"].upper(), class_="lb"))
+    parts.append(note(h - 14, "Public descriptions only. Roadmaps, customers and internal architecture are intentionally not shown."))
     desc = "Products: " + "; ".join(f"{p['name']} ({p['domain']})" for p in prods) + f", built at {org['name']}."
-    return finish(ctx, y + 26, "Products", desc, parts)
+    return document(W, h, "Products", desc, parts, css(ctx))
 
 
 # --- Conceptual architecture -----------------------------------------------------------------
 
-LAYERS = [
-    ("Client applications", ["Web · React", "iOS · SwiftUI", "Android · Kotlin"], "accent"),
-    ("API layer", ["REST · OpenAPI", "AuthN / AuthZ", "Edge · NGINX"], "accent"),
-    ("Backend services", ["Reactive · WebFlux", "Domain · Java", "Async workflows"], "accent_alt"),
-    ("Data", ["PostgreSQL · pgvector", "Redis", "Object storage"], "accent_alt"),
-]
-RAILS = [("Security", "shield", "positive", ["AuthN / AuthZ", "Secrets", "SAST", "SBOM", "Dependencies", "Policy gates"]),
-         ("Observability", "pulse", "accent", ["Logs", "Metrics", "Traces", "Health", "Alerting", "Dashboards"])]
-STAGES = ["Build", "Test", "Scan", "SBOM", "Review", "Release", "Deploy"]
-
-
 def architecture(m: dict, ctx: Ctx) -> str:
-    c, P = ctx.c, ctx.P
-    extra = "@keyframes flow{to{stroke-dashoffset:-20}}.flow{stroke-dasharray:3 7;animation:flow 2s linear infinite}" + REDUCED
-    parts, y = head(ctx, "Architecture", "Conceptual discipline map, not a production system")
-    rails = ctx.wide
-    rail_w = 112
-    cx0 = P + (rail_w + 16 if rails else 0)
-    cx1 = ctx.W - P - (rail_w + 16 if rails else 0)
-    lh = 80 if not ctx.narrow else 70
-    lgap = 22
-    flows, layer_parts = [], []
-    for i, (title, boxes, tone) in enumerate(LAYERS):
-        ly = y + i * (lh + lgap)
-        layer_parts.append(rect(cx0, ly, cx1 - cx0, lh, rx=12, fill=c["surface_alt"], stroke=c["border"]))
-        layer_parts.append(text(cx0 + 14, ly + 24, title.upper(), class_="lb"))
-        if ctx.narrow:
-            layer_parts.append(text(cx0 + 14, ly + 50, " · ".join(b.split(" · ")[0] for b in boxes), class_="tx", font_size=T_SMALL))
-            fx = (cx0 + cx1) / 2
-            if i < len(LAYERS) - 1:
-                flows.append(line(fx, ly + lh, fx, ly + lh + lgap, stroke=c[tone], stroke_width=1.6, class_="flow"))
-            continue
-        bw = (cx1 - cx0 - 28 - 20) / 3
+    c = ctx.c
+    h = 582
+    anim_css = "@keyframes flow{to{stroke-dashoffset:-20}}.flow{stroke-dasharray:3 7;animation:flow 1.4s linear infinite}" + REDUCED
+    parts = frame(ctx, h, "Engineering architecture", "Conceptual discipline map · not a depiction of any production system")
+    rail_w = 92
+    cx0, cx1 = PAD + rail_w + 16, W - PAD - rail_w - 16
+    layers = [
+        ("Client applications", ["Web · TypeScript, React", "iOS · Swift, SwiftUI", "Android · Kotlin"], "accent"),
+        ("API layer", ["REST · OpenAPI contracts", "Authentication & authorization", "Edge · Nginx"], "accent"),
+        ("Backend services", ["Reactive services · WebFlux", "Domain logic · Java", "Async workflows"], "accent_alt"),
+        ("Data infrastructure", ["PostgreSQL · pgvector", "Redis", "Object storage"], "accent_alt"),
+    ]
+    ly, lh, lgap = 74, 68, 22
+    flows = []
+    flow_index = len(parts)
+    for i, (title, boxes, tone) in enumerate(layers):
+        y = ly + i * (lh + lgap)
+        parts.append(rect(cx0, y, cx1 - cx0, lh, rx=10, fill=c["surface_alt"], stroke=c["border"]))
+        parts.append(text(cx0 + 14, y + 20, title.upper(), class_="lb"))
+        bw = (cx1 - cx0 - 28 - 2 * 10) / 3
         for j, name in enumerate(boxes):
             bx = cx0 + 14 + j * (bw + 10)
-            layer_parts.append(rect(bx, ly + 36, bw, 32, rx=8, fill=c["surface"], stroke=c[tone]))
-            layer_parts.append(text(bx + bw / 2, ly + 57, name, class_="tx", font_size=T_SMALL, text_anchor="middle"))
-            if i < len(LAYERS) - 1:
-                flows.append(line(bx + bw / 2, ly + 68, bx + bw / 2, ly + lh + lgap + 36, stroke=c[tone],
-                                  stroke_width=1.4, class_="flow"))
-    parts.append(g(flows, class_="anim"))
-    parts += layer_parts
-    bottom = y + 4 * lh + 3 * lgap
-    if rails:
-        for k, (title, icon_, tone, items) in enumerate(RAILS):
-            x = P if k == 0 else ctx.W - P - rail_w
-            parts.append(rect(x, y, rail_w, bottom - y, rx=12, fill=c["surface_alt"], stroke=c["border"]))
-            parts.append(glyph(ctx, icon_, x + rail_w / 2 - 11, y + 18, 22, tone=tone))
-            parts.append(text(x + rail_w / 2, y + 66, title, class_="tx b", font_size=T_BODY, text_anchor="middle"))
-            for n, item in enumerate(items):
-                parts.append(text(x + rail_w / 2, y + 100 + n * 26, item, class_="mu", font_size=T_SMALL, text_anchor="middle"))
-        y = bottom + 30
-    else:
-        y = bottom + 16
-        cols = ctx.columns(2, 2, 1)
-        cards = []
-        for k, x, w in grid(ctx, 2, cols):
-            lines = wrap(" · ".join(RAILS[k][3]), w - 28, T_SMALL)
-            cards.append((k, x, w, lines, 52 + 20 * len(lines)))
-        row_h = max(cd[4] for cd in cards)
-        for k, x, w, lines, hh in cards:
-            title, icon_, tone, _ = RAILS[k]
-            ry = y + (k // cols) * (row_h + 12)
-            parts.append(rect(x, ry, w, row_h, rx=12, fill=c["surface_alt"], stroke=c["border"]))
-            parts.append(glyph(ctx, icon_, x + 14, ry + 14, 18, tone=tone))
-            parts.append(text(x + 42, ry + 29, title, class_="tx b", font_size=T_BODY))
-            for n, ln in enumerate(lines):
-                parts.append(text(x + 14, ry + 56 + n * 20, ln, class_="mu", font_size=T_SMALL))
-        y += math.ceil(2 / cols) * (row_h + 12) + 18
-    parts.append(label(P, y, "CI/CD · every change"))
-    y += 14
-    if ctx.narrow:
-        lines = wrap(" → ".join(STAGES), ctx.inner, T_BODY)
-        for n, ln in enumerate(lines):
-            parts.append(text(P, y + 22 + n * 22, ln, class_="tx", font_size=T_BODY))
-        y += 22 * len(lines) + 16
-    else:
-        sw = (ctx.inner - 6 * 6) / len(STAGES)
-        for i, stage in enumerate(STAGES):
-            sx = P + i * (sw + 6)
-            pts = [(sx, y), (sx + sw - 10, y), (sx + sw, y + 18), (sx + sw - 10, y + 36), (sx, y + 36)]
-            if i:
-                pts.append((sx + 10, y + 18))
-            security = stage in ("Scan", "SBOM")
-            parts.append(polygon(pts, fill=c["surface_alt"], stroke=c["positive"] if security else c["border"]))
-            parts.append(text(sx + sw / 2 + (4 if i else 0), y + 23, stage, class_="tx", font_size=T_SMALL, text_anchor="middle"))
-        y += 52
-    lines = wrap("Agent orchestration · Claude Code · n8n workflows · automated quality gates", ctx.inner - 60, T_SMALL)
-    hh = 44 + 20 * len(lines)
-    parts.append(rect(P, y, ctx.inner, hh, rx=12, fill=c["surface_alt"], stroke=c["accent_alt"], stroke_dasharray="5 4"))
-    parts.append(glyph(ctx, "spark", P + 16, y + 14, 20, tone="accent_alt"))
-    parts.append(text(P + 46, y + 30, "AI-assisted engineering", class_="tx b", font_size=T_BODY))
-    for n, ln in enumerate(lines):
-        parts.append(text(P + 46, y + 54 + n * 20, ln, class_="mu", font_size=T_SMALL))
-    y += hh
-    desc = ("Conceptual architecture map: client applications, API layer, backend services and data, with security and "
-            "observability, a CI/CD pipeline and AI-assisted engineering. Not a depiction of a production system.")
-    return finish(ctx, y + 24, "Engineering architecture (conceptual)", desc, parts, extra)
+            parts.append(rect(bx, y + 30, bw, 28, rx=7, fill=c["surface"], stroke=c[tone], stroke_opacity="0.7"))
+            parts.append(text(bx + bw / 2, y + 48, name, class_="tx", font_size=11.5, text_anchor="middle"))
+            if i < len(layers) - 1:
+                fx = bx + bw / 2
+                flows.append(line(fx, y + 58, fx, y + lh + lgap + 30, stroke=c[tone], stroke_width=1.4, class_="flow"))
+    parts.insert(flow_index, g(flows, class_="anim"))
+    top, bottom = ly, ly + 4 * lh + 3 * lgap
+    for x, title, items in ((PAD, "Security", ["AuthN / AuthZ", "Secrets", "SAST", "SBOM", "Dependencies", "Policy gates"]),
+                            (W - PAD - rail_w, "Observability", ["Logs", "Metrics", "Traces", "Health", "Alerting", "Dashboards"])):
+        parts.append(rect(x, top, rail_w, bottom - top, rx=10, fill=c["surface_alt"], stroke=c["border"]))
+        parts.append(icon(ctx, "shield" if title == "Security" else "pulse", x + rail_w / 2 - 10, top + 16, 20,
+                          tone="positive" if title == "Security" else "accent"))
+        parts.append(text(x + rail_w / 2, top + 58, title, class_="tx b", font_size=12.5, text_anchor="middle"))
+        for k, item in enumerate(items):
+            parts.append(text(x + rail_w / 2, top + 90 + k * 22, item, class_="mu", font_size=11, text_anchor="middle"))
+    # CI/CD pipeline.
+    py = bottom + 24
+    parts.append(label(PAD, py + 12, "CI/CD · every change"))
+    stages = ["Build", "Test", "Scan", "SBOM", "Review", "Release", "Deploy"]
+    sw = (W - 2 * PAD - 6 * 8) / len(stages)
+    for i, stage in enumerate(stages):
+        sx = PAD + i * (sw + 8)
+        pts = [(sx, py + 24), (sx + sw - 10, py + 24), (sx + sw, py + 42), (sx + sw - 10, py + 60), (sx, py + 60)]
+        if i:
+            pts.insert(len(pts), (sx + 10, py + 42))
+        parts.append(polygon(pts, fill=c["surface_alt"], stroke=c["positive"] if stage in ("Scan", "SBOM") else c["border"]))
+        parts.append(text(sx + sw / 2 + (4 if i else 0), py + 46, stage, class_="tx", font_size=12, text_anchor="middle"))
+    # AI-assisted engineering band.
+    ay = py + 76
+    parts.append(rect(PAD, ay, W - 2 * PAD, 44, rx=10, fill=c["surface_alt"], stroke=c["accent_alt"], stroke_dasharray="5 4"))
+    parts.append(icon(ctx, "spark", PAD + 14, ay + 12, 20, tone="accent_alt"))
+    parts.append(text(PAD + 44, ay + 27, "AI-assisted engineering", class_="tx b", font_size=13))
+    parts.append(text(PAD + 210, ay + 27, "agent orchestration · Claude Code · n8n workflows · automated quality gates",
+                      class_="mu", font_size=12))
+    desc = ("Conceptual architecture map: client applications, API layer, backend services and data infrastructure, "
+            "flanked by security and observability, with a CI/CD pipeline and AI-assisted engineering automation.")
+    return document(W, h, "Engineering architecture (conceptual)", desc, parts, css(ctx, anim_css))

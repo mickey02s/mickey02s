@@ -1,0 +1,86 @@
+{
+  "_comment": "Synthetic GraphQL responses for a fictional user 'octo-fixture'. Includes a private repository to prove it is filtered.",
+  "profile": {
+    "user": {
+      "login": "octo-fixture",
+      "createdAt": "2023-06-15T10:00:00Z",
+      "followers": {"totalCount": 5},
+      "contributionsCollection": {"contributionYears": [2024, 2023]},
+      "repositoriesContributedTo": {
+        "totalCount": 2,
+        "nodes": [
+          {"nameWithOwner": "example-org/example-lib", "isPrivate": false},
+          {"nameWithOwner": "secret-org/private-thing", "isPrivate": true},
+          {"nameWithOwner": "<script>alert(1)</script>", "isPrivate": false}
+        ]
+      }
+    }
+  },
+  "calendar": {
+    "2023": {"user": {"contributionsCollection": {
+      "contributionCalendar": {"totalContributions": 3, "weeks": [
+        {"contributionDays": [{"date": "2023-12-30", "contributionCount": 1}, {"date": "2023-12-31", "contributionCount": 2}]}
+      ]},
+      "commitContributionsByRepository": [
+        {"repository": {"isPrivate": false}, "contributions": {"nodes": [{"occurredAt": "2023-12-31T08:00:00Z", "commitCount": 2}]}}
+      ]
+    }}},
+    "2024": {"user": {"contributionsCollection": {
+      "contributionCalendar": {"totalContributions": 12, "weeks": [
+        {"contributionDays": [
+          {"date": "2024-02-28", "contributionCount": 4},
+          {"date": "2024-02-29", "contributionCount": 5},
+          {"date": "2024-03-01", "contributionCount": 3},
+          {"date": "2024-03-02", "contributionCount": 9}
+        ]}
+      ]},
+      "commitContributionsByRepository": [
+        {"repository": {"isPrivate": false}, "contributions": {"nodes": [{"occurredAt": "2024-02-29T23:30:00Z", "commitCount": 1}]}},
+        {"repository": {"isPrivate": true}, "contributions": {"nodes": [{"occurredAt": "2024-02-28T10:00:00Z", "commitCount": 4}]}}
+      ]
+    }}}
+  },
+  "typed": {
+    "pullRequestContributions": {
+      "2023": {"first": {"user": {"contributionsCollection": {"pullRequestContributions": {"pageInfo": {"hasNextPage": false, "endCursor": null}, "nodes": []}}}}},
+      "2024": {
+        "first": {"user": {"contributionsCollection": {"pullRequestContributions": {"pageInfo": {"hasNextPage": true, "endCursor": "c1"}, "nodes": [
+          {"occurredAt": "2024-02-29T12:00:00Z", "pullRequest": {"merged": true, "repository": {"isPrivate": false}}}
+        ]}}}},
+        "c1": {"user": {"contributionsCollection": {"pullRequestContributions": {"pageInfo": {"hasNextPage": false, "endCursor": null}, "nodes": [
+          {"occurredAt": "2024-03-01T09:00:00Z", "pullRequest": {"merged": false, "repository": {"isPrivate": false}}},
+          {"occurredAt": "2024-03-01T10:00:00Z", "pullRequest": {"merged": true, "repository": {"isPrivate": true}}}
+        ]}}}}
+      }
+    },
+    "pullRequestReviewContributions": {
+      "2023": {"first": {"user": {"contributionsCollection": {"pullRequestReviewContributions": {"pageInfo": {"hasNextPage": false}, "nodes": []}}}}},
+      "2024": {"first": {"user": {"contributionsCollection": {"pullRequestReviewContributions": {"pageInfo": {"hasNextPage": false}, "nodes": [
+        {"occurredAt": "2024-03-01T11:00:00Z", "repository": {"isPrivate": false}},
+        {"occurredAt": "2024-03-01T12:00:00Z", "repository": {"isPrivate": true}}
+      ]}}}}}
+    },
+    "issueContributions": {
+      "2023": {"first": {"user": {"contributionsCollection": {"issueContributions": {"pageInfo": {"hasNextPage": false}, "nodes": []}}}}},
+      "2024": {"first": {"user": {"contributionsCollection": {"issueContributions": {"pageInfo": {"hasNextPage": false}, "nodes": [
+        {"occurredAt": "2024-03-02T01:00:00Z", "issue": {"repository": {"isPrivate": true}}}
+      ]}}}}}
+    }
+  },
+  "repos": {
+    "first": {"user": {"repositories": {"totalCount": 4, "pageInfo": {"hasNextPage": true, "endCursor": "r1"}, "nodes": [
+      {"name": "octo-fixture", "isFork": false, "isPrivate": false, "stargazerCount": 1,
+       "languages": {"edges": [{"size": 500, "node": {"name": "Python", "color": "#3572A5"}}]}},
+      {"name": "tool", "isFork": false, "isPrivate": false, "stargazerCount": 4,
+       "languages": {"edges": [{"size": 1000, "node": {"name": "Go", "color": "#00ADD8"}},
+                               {"size": 10, "node": {"name": "<img src=x>", "color": "javascript:1"}}]}}
+    ]}}},
+    "r1": {"user": {"repositories": {"totalCount": 4, "pageInfo": {"hasNextPage": false, "endCursor": null}, "nodes": [
+      {"name": "fork", "isFork": true, "isPrivate": false, "stargazerCount": 2,
+       "languages": {"edges": [{"size": 9999, "node": {"name": "C", "color": "#555555"}}]}},
+      {"name": "hidden", "isFork": false, "isPrivate": true, "stargazerCount": 50,
+       "languages": {"edges": [{"size": 9999, "node": {"name": "Rust", "color": "#DEA584"}}]}}
+    ]}}}
+  },
+  "search": {"author": 3, "author+merged": 2, "author+issue": 1, "reviewed-by": 4}
+}

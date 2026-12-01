@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.tmp
+.DS_Store
+.idea/
+.vscode/
+# refresh working directories
+.refresh-staging/
+.refresh-backup/
+# local-only confidential term list used by validate_assets.py; never commit
+.privacy-denylist

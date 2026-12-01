@@ -1,0 +1,12 @@
+{
+  "_comment": "Conservative defaults. Every flag that widens disclosure is false unless the data is already public on github.com/mickey02s.",
+  "publish_restricted_contribution_counts": true,
+  "_publish_restricted_contribution_counts": "Anonymized daily counts from private repositories. Already shown publicly on the GitHub profile (owner setting 'Include private contributions'). If false, the calendar is rebuilt from public contributions only.",
+  "publish_private_pull_request_totals": false,
+  "_publish_private_pull_request_totals": "Not implemented by design. Requires an owner-approved token with private repository read access. See docs/PRIVACY.md.",
+  "public_repository_names": true,
+  "_public_repository_names": "Names of PUBLIC repositories only. Private repository names are never requested or stored.",
+  "exclude_language_repositories": ["mickey02s"],
+  "max_listed_open_source_repositories": 6,
+  "fetch_public_achievements": true
+}

@@ -5,33 +5,17 @@
 ### Hi, I'm Mihai 👋
 
 I design and build digital products end to end, from system architecture and reactive Java backends to native iOS and Android apps, and I run the engineering platform they share.
-At **[Innovio](https://innovio.md)** I lead product engineering for {{product_names}}, with security, automation and AI agents built into the way we deliver.
+At **[Innovio](https://innovio.md)** I lead product engineering, with security, automation and AI agents built into the way we deliver.
 
 - 🏗️ **Architecture first:** contract-first APIs, reactive services and decisions recorded before code is written
 - 🔐 **Secure by default:** dependency and secret scanning, SBOMs and policy gates on every change
 - 🤖 **AI agent orchestration:** coding agents work from written specs; humans review, sign off and merge
 - 📱 **Full product range:** backend, web, iOS and Android, sharing one design system
 
-> 🔭 **Now:** shipping the first release of Marketly on web, iOS and Android, building the GoLux API, and redesigning Kinoria.
+> 🔭 **Now:** shipping new products on web, iOS and Android at Innovio.
 > Most of this work lives in private repositories, so on GitHub it shows up as anonymous contribution counts.
 
 **Find me:** {{links}}
-
-## Featured work
-
-{{asset:portfolio/products|Featured work. {{products_alt}}}}
-
-## How I build
-
-{{asset:architecture/architecture|Engineering map: clients, APIs, reactive backend services and data, with security and observability on every layer, a CI/CD pipeline with scanning and SBOM stages, and AI-assisted engineering.}}
-
-| Practice | In practice |
-|---|---|
-| **Spec → decision → code** | Each change starts as a written spec; significant choices are captured as architecture decision records. |
-| **Contract-first APIs** | OpenAPI contracts shared by web, iOS and Android; integration tests run against real databases with Testcontainers. |
-| **Security in the pipeline** | Build → test → scan → SBOM → review → release; no change ships without passing the gates. |
-| **Agents with guardrails** | AI coding agents implement from specs inside quality gates; every pull request still gets a human review. |
-| **One shared platform** | Products reuse common engineering, security, infrastructure and design standards instead of starting from zero. |
 
 ## Tech stack
 

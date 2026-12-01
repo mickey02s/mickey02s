@@ -139,8 +139,9 @@ def products(m: dict, ctx: Ctx) -> str:
     stacks = [_pill_rows(p.get("stack", []), inner) for p in prods]
     sum_h = max(len(s) for s in summaries) * 18
     role_h = max(len(r) for r in roles) * 16
+    role_block = role_h + 28 if role_h else 0
     stack_h = max(((max(y for _, y, _ in s) + 24) if s else 0) for s in stacks)
-    card_h = 84 + sum_h + 14 + role_h + 14 + stack_h + 44
+    card_h = 84 + (sum_h + 14 if sum_h else 0) + role_block + stack_h + 44
     h = 70 + card_h + 38
     parts = frame(ctx, h, "Featured work", f"Digital products built at {org['short_name']}")
     for i, prod in enumerate(prods):
@@ -155,11 +156,12 @@ def products(m: dict, ctx: Ctx) -> str:
         cy = y + 96
         for k, row in enumerate(summaries[i]):
             parts.append(text(x + 16, cy + k * 18, row, class_="tx", font_size=12.5))
-        cy = y + 84 + sum_h + 14
-        parts.append(text(x + 16, cy + 2, "ROLE", class_="lb"))
-        for k, row in enumerate(roles[i]):
-            parts.append(text(x + 16, cy + 20 + k * 16, row, class_="mu", font_size=11.5))
-        cy += role_h + 14 + 14
+        cy = y + 84 + (sum_h + 14 if sum_h else 0)
+        if roles[i]:
+            parts.append(text(x + 16, cy + 2, "ROLE", class_="lb"))
+            for k, row in enumerate(roles[i]):
+                parts.append(text(x + 16, cy + 20 + k * 16, row, class_="mu", font_size=11.5))
+        cy += role_block
         for px, py, item in stacks[i]:
             parts.append(pill(ctx, x + 16 + px, cy + py, item, tone="text", size=10.5))
         fy = y + card_h - 34

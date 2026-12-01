@@ -26,9 +26,9 @@
     {"discipline": "AI engineering", "icon": "spark", "items": ["Agent orchestration", "Claude Code", "n8n", "Workflow automation", "AI-assisted engineering"]}
   ],
   "products": [
-    {"name": "Marketly", "domain": "Digital Marketplace", "glyph": "market", "status": "In development", "summary": "Moldovan online marketplace with web, iOS and Android clients on one reactive Java backend.", "role": "Technical lead · architecture & product decisions", "stack": ["Spring WebFlux", "PostgreSQL", "SwiftUI", "Kotlin"]},
-    {"name": "Kinoria", "domain": "Family Management", "glyph": "family", "status": "Pre-launch", "summary": "Parenting and family-management app for Moldova (RO/RU): native iOS, Android and web on one design system.", "role": "Product owner · architecture", "stack": ["SwiftUI", "Jetpack Compose", "React"]},
-    {"name": "GoLux", "domain": "Mobility", "glyph": "mobility", "status": "In development", "summary": "Car rental website and content admin for a Chișinău rental company, backed by a role-based reactive API.", "role": "Backend architecture & API", "stack": ["Spring WebFlux", "PostgreSQL", "Redis"]}
+    {"name": "Marketly", "domain": "Digital Marketplace", "glyph": "market"},
+    {"name": "Kinoria", "domain": "Family Management", "glyph": "family"},
+    {"name": "GoLux", "domain": "Mobility", "glyph": "mobility"}
   ],
   "milestones": {
     "lifetime_contributions": [100, 500, 1000, 2500, 5000, 10000],

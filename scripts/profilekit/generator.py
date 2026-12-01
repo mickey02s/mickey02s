@@ -57,6 +57,26 @@ def render_all(metrics: dict, config_dir: Path) -> Tuple[Dict[str, str], dict]:
 
 _PICTURE = re.compile(r"\{\{asset:([a-z0-9_/-]+)\|([^}]*)\}\}")
 _VAR = re.compile(r"\{\{([a-z0-9_]+)\}\}")
+_IF = re.compile(r"\{\{if:([a-z0-9_]+)\}\}\n?(.*?)\{\{endif:\1\}\}\n?", re.S)
+_LINK_LABEL = re.compile(r"^[A-Za-z0-9 .,&'()/-]{1,40}$")
+_LINK_URL = re.compile(r"^https://[A-Za-z0-9.-]+(?:/[A-Za-z0-9._~/%-]*)?$")
+
+
+def _flags(view: dict) -> dict:
+    """Template conditions: panels that would only show empty data are left out of the README."""
+    return {
+        "has_public_code": bool(view["languages"]["items"]),
+    }
+
+
+def _links(profile: dict) -> str:
+    out = []
+    for link in profile.get("links", []):
+        label_, url = link.get("label", ""), link.get("url", "")
+        if not _LINK_LABEL.match(label_) or not _LINK_URL.match(url):
+            raise UnsafeContent(f"invalid profile link {link!r}")
+        out.append(f"[{label_}]({url})")
+    return " · ".join(out)
 
 
 def render_readme(template: str, view: dict) -> str:
@@ -73,7 +93,16 @@ def render_readme(template: str, view: dict) -> str:
             "</picture>"
         )
 
+    flags = _flags(view)
+
+    def condition(match: re.Match) -> str:
+        if match.group(1) not in flags:
+            raise UnsafeContent(f"README uses unknown condition {match.group(1)!r}")
+        return match.group(2) if flags[match.group(1)] else ""
+
+    template = _IF.sub(condition, template)
     pt = view["public_totals"]
+    products = view["profile"]["products"]
     values = {
         "as_of": view["as_of"].isoformat(),
         "lifetime": f"{view['lifetime']:,}",
@@ -87,6 +116,9 @@ def render_readme(template: str, view: dict) -> str:
         "org_name": view["profile"]["organization"]["name"],
         "org_url": view["profile"]["organization"]["url"],
         "login": view["login"],
+        "links": _links(view["profile"]),
+        "product_names": ", ".join(p["name"] for p in products),
+        "products_alt": " ".join(f"{p['name']} ({p['domain']}): {p.get('summary', '')}" for p in products),
     }
     text = _VAR.sub(lambda mt: values[mt.group(1)], template)
     return _PICTURE.sub(picture, text)

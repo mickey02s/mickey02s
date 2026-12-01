@@ -3,21 +3,62 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/identity/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/identity/header-light.svg">
-  <img alt="Mihai Dodi (@mickey02s): Software Engineering, Architecture, Innovation. Building digital products at Innovio." src="assets/identity/header-light.svg" width="100%">
+  <img alt="Mihai Dodi (@mickey02s): Software Engineering, Architecture, Innovation. Building digital products at Innovio in Chișinău, Moldova." src="assets/identity/header-light.svg" width="100%">
 </picture>
+
+### Hi, I'm Mihai 👋
+
+I design and build digital products end to end, from system architecture and reactive Java backends to native iOS and Android apps, and I run the engineering platform they share.
+At **[Innovio](https://innovio.md)** I lead product engineering for Marketly, Kinoria, GoLux, with security, automation and AI agents built into the way we deliver.
+
+- 🏗️ **Architecture first:** contract-first APIs, reactive services and decisions recorded before code is written
+- 🔐 **Secure by default:** dependency and secret scanning, SBOMs and policy gates on every change
+- 🤖 **AI agent orchestration:** coding agents work from written specs; humans review, sign off and merge
+- 📱 **Full product range:** backend, web, iOS and Android, sharing one design system
+
+> 🔭 **Now:** shipping the first release of Marketly on web, iOS and Android, building the GoLux API, and redesigning Kinoria.
+> Most of this work lives in private repositories, so on GitHub it shows up as anonymous contribution counts.
+
+**Find me:** [Website](https://innovio.md) · [Innovio on GitHub](https://github.com/Innovio-tech)
+
+## Featured work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/products-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/portfolio/products-light.svg">
+  <img alt="Featured work. Marketly (Digital Marketplace): Moldovan online marketplace with web, iOS and Android clients on one reactive Java backend. Kinoria (Family Management): Parenting and family-management app for Moldova (RO/RU): native iOS, Android and web on one design system. GoLux (Mobility): Car rental website and content admin for a Chișinău rental company, backed by a role-based reactive API." src="assets/portfolio/products-light.svg" width="100%">
+</picture>
+
+## How I build
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/architecture/architecture-light.svg">
+  <img alt="Engineering map: clients, APIs, reactive backend services and data, with security and observability on every layer, a CI/CD pipeline with scanning and SBOM stages, and AI-assisted engineering." src="assets/architecture/architecture-light.svg" width="100%">
+</picture>
+
+| Practice | In practice |
+|---|---|
+| **Spec → decision → code** | Each change starts as a written spec; significant choices are captured as architecture decision records. |
+| **Contract-first APIs** | OpenAPI contracts shared by web, iOS and Android; integration tests run against real databases with Testcontainers. |
+| **Security in the pipeline** | Build → test → scan → SBOM → review → release; no change ships without passing the gates. |
+| **Agents with guardrails** | AI coding agents implement from specs inside quality gates; every pull request still gets a human review. |
+| **One shared platform** | Products reuse common engineering, security, infrastructure and design standards instead of starting from zero. |
+
+## Tech stack
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/technologies/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/technologies/stack-light.svg">
+  <img alt="Technologies grouped by discipline: backend, data, frontend, mobile, infrastructure, quality, security and AI engineering." src="assets/technologies/stack-light.svg" width="100%">
+</picture>
+
+## Activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/overview-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/analytics/overview-light.svg">
-  <img alt="Engineering overview: 2,786 lifetime contributions, 2,662 in 2026 so far, 2,662 in the last 365 days; 2 public pull requests opened, 1 merged." src="assets/analytics/overview-light.svg" width="100%">
-</picture>
-
-## Contribution intelligence
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/heatmap-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/contributions/heatmap-light.svg">
-  <img alt="Contribution heatmap for the last 53 weeks: 2,662 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
+  <img alt="Engineering overview: 2,786 lifetime contributions, 2,662 in 2026 so far, 2,662 in the last 365 days, 63 active days." src="assets/analytics/overview-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -27,15 +68,25 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/rolling-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/contributions/rolling-light.svg">
-  <img alt="Daily contributions for the rolling 30 and 90 day windows, compared with the preceding windows." src="assets/contributions/rolling-light.svg" width="100%">
-</picture>
-
-<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/trends-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contributions/trends-light.svg">
   <img alt="Contributions by year, current and longest streak (24 days), and consistency metrics." src="assets/contributions/trends-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>Full contribution analytics</b>: heatmap, rolling windows, patterns, achievements, 2026 calendar and 3D view</summary>
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/heatmap-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/contributions/heatmap-light.svg">
+  <img alt="Contribution heatmap for the last 53 weeks: 2,662 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/rolling-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/contributions/rolling-light.svg">
+  <img alt="Daily contributions for the rolling 30 and 90 day windows, compared with the preceding windows." src="assets/contributions/rolling-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -44,9 +95,11 @@
   <img alt="Monthly contribution distribution and share of contributions by weekday." src="assets/contributions/patterns-light.svg" width="100%">
 </picture>
 
-<details>
-<summary><b>More views</b>: 2026 calendar and isometric landscape</summary>
-<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/achievements/achievements-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/achievements/achievements-light.svg">
+  <img alt="Official GitHub achievements and portfolio milestones computed from contribution data." src="assets/achievements/achievements-light.svg" width="100%">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/calendar-dark.svg">
@@ -62,41 +115,10 @@
 
 </details>
 
-## Engineering portfolio
+## Let's work together
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/engineering-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/analytics/engineering-light.svg">
-  <img alt="Contribution type breakdown and public activity by month. Private-repository work is shown only as anonymous counts." src="assets/analytics/engineering-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/achievements/achievements-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/achievements/achievements-light.svg">
-  <img alt="Official GitHub achievements and portfolio milestones computed from contribution data." src="assets/achievements/achievements-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/technologies/stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/technologies/stack-light.svg">
-  <img alt="Technologies grouped by discipline: backend, data, frontend, mobile, infrastructure, quality, security and AI engineering." src="assets/technologies/stack-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/products-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/portfolio/products-light.svg">
-  <img alt="Products built at Innovio: Marketly (digital marketplace), Kinoria (family management) and GoLux (mobility)." src="assets/portfolio/products-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/architecture-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/architecture/architecture-light.svg">
-  <img alt="Conceptual engineering map: clients, APIs, backend services, data, security, observability, CI/CD and AI-assisted engineering." src="assets/architecture/architecture-light.svg" width="100%">
-</picture>
-
-## Innovio Solutions
-
-Innovio is the digital product and engineering organization behind Marketly, Kinoria and GoLux. Organization on GitHub: [https://github.com/Innovio-tech](https://github.com/Innovio-tech).
+Need a product built, an architecture reviewed or a team set up to deliver safely with AI agents?
+Reach out through **[innovio.md](https://innovio.md)**. Innovio Solutions builds web platforms, mobile apps, SEO and UI/UX.
 
 ---
 

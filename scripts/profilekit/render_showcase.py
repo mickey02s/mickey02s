@@ -103,27 +103,75 @@ def technologies(m: dict, ctx: Ctx) -> str:
 
 # --- Products --------------------------------------------------------------------------------
 
+def _wrap(value: str, size: float, width: float) -> List[str]:
+    lines, current = [], ""
+    for word in value.split():
+        trial = f"{current} {word}".strip()
+        if current and text_width(trial, size) > width:
+            lines.append(current)
+            current = word
+        else:
+            current = trial
+    return lines + ([current] if current else [])
+
+
+def _pill_rows(items: List[str], width: float, size: float = 10.5) -> List[tuple]:
+    x, y, out = 0.0, 0, []
+    for item in items:
+        w = pill_width(item, size)
+        if x and x + w > width:
+            x, y = 0.0, y + 24
+        out.append((x, y, item))
+        x += w + 6
+    return out
+
+
 def products(m: dict, ctx: Ctx) -> str:
+    """Featured work: one case-study card per product (summary, role, stack, status)."""
     c = ctx.c
     prods = m["profile"]["products"]
     org = m["profile"]["organization"]
-    h = 226
-    parts = frame(ctx, h, "Products", f"Digital products built at {org['short_name']}")
     gap = 12
     cw = (W - 2 * PAD - gap * (len(prods) - 1)) / len(prods)
+    inner = cw - 32
+    summaries = [_wrap(p.get("summary", ""), 12.5, inner) for p in prods]
+    roles = [_wrap(p.get("role", ""), 11.5, inner) for p in prods]
+    stacks = [_pill_rows(p.get("stack", []), inner) for p in prods]
+    sum_h = max(len(s) for s in summaries) * 18
+    role_h = max(len(r) for r in roles) * 16
+    stack_h = max(((max(y for _, y, _ in s) + 24) if s else 0) for s in stacks)
+    card_h = 84 + sum_h + 14 + role_h + 14 + stack_h + 44
+    h = 70 + card_h + 38
+    parts = frame(ctx, h, "Featured work", f"Digital products built at {org['short_name']}")
     for i, prod in enumerate(prods):
         x, y = PAD + i * (cw + gap), 70
         tone = "accent" if i % 2 == 0 else "accent_alt"
-        parts.append(rect(x, y, cw, 112, rx=12, fill=c["surface_alt"], stroke=c["border"]))
+        parts.append(rect(x, y, cw, card_h, rx=12, fill=c["surface_alt"], stroke=c["border"]))
         parts.append(rect(x + 16, y + 18, 40, 40, rx=10, fill=c["surface"], stroke=c[tone]))
         parts.append(icon(ctx, prod["glyph"], x + 26, y + 28, 20, tone=tone))
         parts.append(text(x + 70, y + 36, prod["name"], class_="tx b", font_size=19))
         parts.append(text(x + 70, y + 56, prod["domain"], class_="mu", font_size=13))
-        parts.append(line(x + 16, y + 76, x + cw - 16, y + 76, stroke=c["border"]))
-        parts.append(text(x + 16, y + 97, org["name"].upper(), class_="lb"))
+        parts.append(line(x + 16, y + 74, x + cw - 16, y + 74, stroke=c["border"]))
+        cy = y + 96
+        for k, row in enumerate(summaries[i]):
+            parts.append(text(x + 16, cy + k * 18, row, class_="tx", font_size=12.5))
+        cy = y + 84 + sum_h + 14
+        parts.append(text(x + 16, cy + 2, "ROLE", class_="lb"))
+        for k, row in enumerate(roles[i]):
+            parts.append(text(x + 16, cy + 20 + k * 16, row, class_="mu", font_size=11.5))
+        cy += role_h + 14 + 14
+        for px, py, item in stacks[i]:
+            parts.append(pill(ctx, x + 16 + px, cy + py, item, tone="text", size=10.5))
+        fy = y + card_h - 34
+        parts.append(line(x + 16, fy, x + cw - 16, fy, stroke=c["border"]))
+        parts.append(text(x + 16, fy + 22, org["short_name"].upper(), class_="lb"))
+        if prod.get("status"):
+            parts.append(pill(ctx, x + cw - 16, fy + 9, prod["status"].upper(), tone=tone, anchor="end", size=9.5))
     parts.append(note(h - 14, "Public descriptions only. Roadmaps, customers and internal architecture are intentionally not shown."))
-    desc = "Products: " + "; ".join(f"{p['name']} ({p['domain']})" for p in prods) + f", built at {org['name']}."
-    return document(W, h, "Products", desc, parts, css(ctx))
+    desc = "Featured work: " + " ".join(
+        f"{p['name']} ({p['domain']}{', ' + p['status'] if p.get('status') else ''}): {p.get('summary', '')}"
+        f"{' Role: ' + p['role'] + '.' if p.get('role') else ''}" for p in prods) + f" Built at {org['name']}."
+    return document(W, h, "Featured work", desc, parts, css(ctx))
 
 
 # --- Conceptual architecture -----------------------------------------------------------------

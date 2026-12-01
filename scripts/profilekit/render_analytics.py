@@ -81,46 +81,49 @@ def header(m: dict, ctx: Ctx) -> str:
 # --- Executive overview ----------------------------------------------------------------------
 
 def overview(m: dict, ctx: Ctx) -> str:
+    """Headline numbers. Public tiles whose value is zero are left out rather than shown as 0."""
     pt = m["public_totals"]
     as_of = m["as_of"]
     ytd = m["ytd"]
-    years = dict(m["years"])
-    prev = as_of.year - 1
     first = m["years"][0][0] if m["years"] else as_of.year
     start365 = m["last365"][0][0]
-    rows = [
-        ("Contributions · all repositories (private work as anonymous counts)", [
-            ("Total contributions", fmt_int(m["lifetime"]), f"{first} – {as_of.year}", "LIFETIME"),
-            (f"{as_of.year} contributions", fmt_int(ytd["current"]), f"Jan 1 – {fmt_date(as_of, False)}", "YTD"),
-            (f"{prev} contributions", fmt_int(years.get(prev, 0)), "Jan 1 – Dec 31", "CALENDAR"),
-            ("Last 365 days", fmt_int(m["total365"]), f"since {fmt_date(start365)}", "ROLLING"),
-        ]),
-        ("Pull requests, reviews and issues · public repositories", [
-            ("Pull requests opened", fmt_int(pt["pull_requests_opened"]), "authored, public", "LIFETIME"),
-            ("Pull requests merged", fmt_int(pt["pull_requests_merged"]), "authored, public", "LIFETIME"),
-            ("Pull requests reviewed", fmt_int(pt["pull_requests_reviewed"]), "others' PRs, public", "LIFETIME"),
-            ("Issues opened", fmt_int(pt["issues_opened"]), "authored, public", "LIFETIME"),
-        ]),
-        ("Public footprint", [
-            ("Public repositories", fmt_int(pt["public_repositories"]), "owned", "NOW"),
-            ("Stars received", fmt_int(pt["stars"]), "on owned public repos", "NOW"),
-            ("Followers", fmt_int(pt["followers"]), "GitHub followers", "NOW"),
-            ("Open source", fmt_int(pt["open_source_repositories"]), "external repos contributed to", "LIFETIME"),
-        ]),
+    cons = m["consistency"]
+    contributions = [
+        ("Total contributions", fmt_int(m["lifetime"]), f"{first} – {as_of.year}", "LIFETIME"),
+        (f"{as_of.year} contributions", fmt_int(ytd["current"]), f"Jan 1 – {fmt_date(as_of, False)}", "YTD"),
+        ("Last 365 days", fmt_int(m["total365"]), f"since {fmt_date(start365)}", "ROLLING"),
+        ("Active days", fmt_int(cons["active_days"]), f"{cons['active_ratio']:g}% of the last 365", "365D"),
     ]
+    public_candidates = [
+        ("Pull requests opened", pt["pull_requests_opened"], "authored, public", "LIFETIME"),
+        ("Pull requests merged", pt["pull_requests_merged"], "authored, public", "LIFETIME"),
+        ("Pull requests reviewed", pt["pull_requests_reviewed"], "others' PRs, public", "LIFETIME"),
+        ("Issues opened", pt["issues_opened"], "authored, public", "LIFETIME"),
+        ("Public repositories", pt["public_repositories"], "owned", "NOW"),
+        ("Stars received", pt["stars"], "on owned public repos", "NOW"),
+        ("Followers", pt["followers"], "GitHub followers", "NOW"),
+        ("Open source", pt["open_source_repositories"], "external repos contributed to", "LIFETIME"),
+    ]
+    public = [(t, fmt_int(v), sub, scope) for t, v, sub, scope in public_candidates if v]
+    rows = [("Contributions · all repositories (private work as anonymous counts)", contributions)]
+    for i in range(0, len(public), 4):
+        rows.append(("Public activity & footprint" if i == 0 else "", public[i:i + 4]))
     tw, th, gap = (W - 2 * PAD - 3 * 12) / 4, 96, 12
-    h = 64 + len(rows) * (26 + th + 18) + 30
+    h = 64 + sum((28 if heading else 0) + th + 18 for heading, _ in rows) + 30
     parts = frame(ctx, h, "Engineering overview", f"GitHub data as of {fmt_date(as_of)}")
     y = 64
     for heading, tiles in rows:
-        parts.append(label(PAD, y + 18, heading))
-        y += 28
+        if heading:
+            parts.append(label(PAD, y + 18, heading))
+            y += 28
         for i, (t, v, sub, scope) in enumerate(tiles):
             parts.append(tile(ctx, PAD + i * (tw + gap), y, tw, th, t, v, sub, scope))
         y += th + 18
-    parts.append(note(h - 16, "Public counts: GitHub search with is:public. Private-repository work appears only as anonymous daily counts."))
-    desc = (f"Lifetime contributions {m['lifetime']}, {as_of.year} year to date {ytd['current']}, last 365 days {m['total365']}; "
-            f"public pull requests opened {pt['pull_requests_opened']}, merged {pt['pull_requests_merged']}.")
+    parts.append(note(h - 16, "Public counts: GitHub search with is:public; zero-value public counts are omitted. "
+                              "Private work appears only as anonymous daily counts."))
+    shown = "; ".join(f"{t.lower()} {v}" for t, v, _, _ in public) or "no public pull requests, issues or stars yet"
+    desc = (f"Lifetime contributions {m['lifetime']}, {as_of.year} year to date {ytd['current']}, last 365 days {m['total365']}, "
+            f"{cons['active_days']} active days. Public: {shown}.")
     return document(W, h, "Engineering overview", desc, parts, css(ctx))
 
 

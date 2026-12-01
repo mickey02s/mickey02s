@@ -62,7 +62,7 @@
 
 </details>
 
-## Engineering analytics
+## Engineering portfolio
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/engineering-dark.svg">
@@ -70,15 +70,11 @@
   <img alt="Contribution type breakdown and public activity by month. Private-repository work is shown only as anonymous counts." src="assets/analytics/engineering-light.svg" width="100%">
 </picture>
 
-## Achievements
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/achievements/achievements-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/achievements/achievements-light.svg">
   <img alt="Official GitHub achievements and portfolio milestones computed from contribution data." src="assets/achievements/achievements-light.svg" width="100%">
 </picture>
-
-## Technology ecosystem
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/technologies/stack-dark.svg">
@@ -86,15 +82,11 @@
   <img alt="Technologies grouped by discipline: backend, data, frontend, mobile, infrastructure, quality, security and AI engineering." src="assets/technologies/stack-light.svg" width="100%">
 </picture>
 
-## Products
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/products-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/portfolio/products-light.svg">
   <img alt="Products built at Innovio: Marketly (digital marketplace), Kinoria (family management) and GoLux (mobility)." src="assets/portfolio/products-light.svg" width="100%">
 </picture>
-
-## Engineering architecture
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/architecture-dark.svg">

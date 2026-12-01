@@ -26,23 +26,15 @@
 
 </details>
 
-## Engineering analytics
+## Engineering portfolio
 
 {{asset:analytics/engineering|Contribution type breakdown and public activity by month. Private-repository work is shown only as anonymous counts.}}
 
-## Achievements
-
 {{asset:achievements/achievements|Official GitHub achievements and portfolio milestones computed from contribution data.}}
-
-## Technology ecosystem
 
 {{asset:technologies/stack|Technologies grouped by discipline: backend, data, frontend, mobile, infrastructure, quality, security and AI engineering.}}
 
-## Products
-
 {{asset:portfolio/products|Products built at Innovio: Marketly (digital marketplace), Kinoria (family management) and GoLux (mobility).}}
-
-## Engineering architecture
 
 {{asset:architecture/architecture|Conceptual engineering map: clients, APIs, backend services, data, security, observability, CI/CD and AI-assisted engineering.}}
 

@@ -1,0 +1,52 @@
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # daily, 04:17 UTC (off the hour to avoid scheduler congestion)
+  workflow_dispatch: # no inputs: nothing user-controlled reaches a shell
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Collect, render, validate, publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # commit regenerated assets to this repository only
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t .
+
+      - name: Refresh (staged, validated, atomic; previous assets kept on failure)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/refresh.py
+
+      - name: Validate published tree
+        run: python scripts/validate_assets.py
+
+      - name: Commit only if generated content changed
+        run: |
+          if git diff --quiet -- assets data README.md; then
+            echo "Generated content unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets data README.md
+          git commit -m "chore(profile): refresh public metrics"
+          git push origin HEAD:main

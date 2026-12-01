@@ -19,7 +19,7 @@
   <source media="(max-width: 1133px) and (prefers-color-scheme: dark)" srcset="assets/analytics/overview-medium-dark.svg">
   <source media="(max-width: 1133px)" srcset="assets/analytics/overview-medium-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/overview-wide-dark.svg">
-  <img alt="Overview as of 2026-12-01. All contributions, including anonymous private ones: 2,770 lifetime, 2,646 in 2026 so far, 2,646 in the last 365 days. Public repositories only: 2 pull requests opened, 1 merged." src="assets/analytics/overview-wide-light.svg" width="100%">
+  <img alt="Overview as of 2026-12-01. All contributions, including anonymous private ones: 2,779 lifetime, 2,655 in 2026 so far, 2,655 in the last 365 days. Public repositories only: 2 pull requests opened, 1 merged." src="assets/analytics/overview-wide-light.svg" width="100%">
 </picture>
 
 ## Contribution activity
@@ -30,7 +30,7 @@
   <source media="(max-width: 1133px) and (prefers-color-scheme: dark)" srcset="assets/contributions/heatmap-medium-dark.svg">
   <source media="(max-width: 1133px)" srcset="assets/contributions/heatmap-medium-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/heatmap-wide-dark.svg">
-  <img alt="Contribution calendar for the last 53 weeks: 2,646 contributions in the last 365 days, 63 active days." src="assets/contributions/heatmap-wide-light.svg" width="100%">
+  <img alt="Contribution calendar for the last 53 weeks: 2,655 contributions in the last 365 days, 63 active days." src="assets/contributions/heatmap-wide-light.svg" width="100%">
 </picture>
 
 <picture>

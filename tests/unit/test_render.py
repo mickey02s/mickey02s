@@ -89,10 +89,10 @@ class RenderTests(unittest.TestCase):
     def test_overview_separates_scopes(self):
         svg = self.get("analytics/overview")
         self.assertIn("ALL CONTRIBUTIONS", svg)
-        self.assertIn("PUBLIC REPOSITORIES ONLY", svg)
+        self.assertIn("PUBLIC REPOSITORIES · ALL TIME", svg)
         self.assertIn(f"{self.view['lifetime']:,}", svg)
         self.assertIn(">14<", svg)  # public PRs opened, in the public-only section
-        public_at = svg.index("PUBLIC REPOSITORIES ONLY")
+        public_at = svg.index("PUBLIC REPOSITORIES · ALL TIME")
         self.assertGreater(svg.index(">14<"), public_at)
         self.assertNotIn("Total pull requests", svg)
 
@@ -107,7 +107,7 @@ class RenderTests(unittest.TestCase):
         self.assertIn("OFFICIAL · ISSUED BY GITHUB", svg)
         self.assertIn("CUSTOM MILESTONES", svg)
         self.assertLess(svg.index("Pull Shark"), svg.index("CUSTOM MILESTONES"))
-        self.assertIn("BRONZE TIER · x2", svg)
+        self.assertIn(">BRONZE TIER<", svg)
         self.assertIn("does not publish tier", svg)
         for threshold in ("1024", "1,024", "128 ", "16 merged"):
             self.assertNotIn(threshold, svg)
@@ -203,3 +203,35 @@ class ReadmeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewRegressionTests(unittest.TestCase):
+    def test_weekday_shares_sum_to_100(self):
+        from profilekit.render_contrib import _percentages
+        self.assertEqual(sum(_percentages([24, 17, 15, 7, 13, 9, 16])), 100)
+        self.assertEqual(sum(_percentages([1, 1, 1])), 100)
+        self.assertEqual(_percentages([0, 0]), [0, 0])
+
+    def test_overview_labels_public_counts_all_time_and_pluralises(self):
+        m = synthetic_metrics()
+        m["public_totals"]["public_repositories"] = 1
+        assets, _ = render_all(m, CONFIG)
+        svg = assets["assets/analytics/overview-wide-dark.svg"]
+        self.assertIn("PUBLIC REPOSITORIES · ALL TIME", svg)
+        self.assertIn(">public repository<", svg)
+
+    def test_private_segment_is_neutral(self):
+        assets, _ = render_all(synthetic_metrics(), CONFIG)
+        for mode in ("dark", "light"):
+            svg = assets[f"assets/analytics/engineering-wide-{mode}.svg"]
+            self.assertIn(THEME["themes"][mode]["subtle"], svg)
+
+    def test_section_labels_fit_narrow_canvas(self):
+        from profilekit.svg import text_width
+        assets, _ = render_all(synthetic_metrics(), CONFIG)
+        for rel, svg in assets.items():
+            if "-narrow-" not in rel:
+                continue
+            for x, value in re.findall(r'<text x="([0-9.]+)" y="[0-9.]+" class="lb">([^<]+)</text>', svg):
+                width = len(value) * 13.5 * 0.66  # mono advance + letter-spacing
+                self.assertLessEqual(float(x) + width, LAYOUTS["narrow"] - 20, (rel, value))

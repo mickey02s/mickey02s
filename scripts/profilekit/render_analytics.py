@@ -106,7 +106,7 @@ def overview(m: dict, ctx: Ctx) -> str:
         ("Lifetime", fmt_int(m["lifetime"]), f"{first} – {as_of.year}"),
         (f"{as_of.year} so far", fmt_int(ytd["current"]), f"Jan 1 – {fmt_date(as_of, False)}"),
         ("Last 365 days", fmt_int(m["total365"]), "rolling window"),
-        (str(as_of.year - 1), fmt_int(years.get(as_of.year - 1, 0)), "calendar year"),
+        ("Active days", fmt_int(m["consistency"]["active_days"]), "in the last 365"),
     ]
     cols = ctx.columns(4, 2, 2)
     th = 112
@@ -114,14 +114,14 @@ def overview(m: dict, ctx: Ctx) -> str:
         t, v, sub = tiles[i]
         parts.append(tile(ctx, x, y + (i // cols) * (th + 12), w, th, t, v, sub))
     y += math.ceil(4 / cols) * (th + 12) + 22
-    parts.append(label(ctx.P, y, "Public repositories only"))
+    parts.append(label(ctx.P, y, "Public repositories · all time"))
     facts = [
         (pt["pull_requests_opened"], "pull requests opened"),
         (pt["pull_requests_merged"], "pull requests merged"),
         (pt["pull_requests_reviewed"], "pull requests reviewed"),
         (pt["issues_opened"], "issues opened"),
-        (pt["public_repositories"], "public repositories"),
-        (pt["followers"], "followers"),
+        (pt["public_repositories"], "public repository" if pt["public_repositories"] == 1 else "public repositories"),
+        (pt["followers"], "follower" if pt["followers"] == 1 else "followers"),
     ]
     cols = ctx.columns(3, 3, 2)
     y += 16
@@ -149,8 +149,8 @@ def engineering(m: dict, ctx: Ctx) -> str:
     c, br, pt = ctx.c, m["breakdown"], m["public_totals"]
     parts, y = head(ctx, "Engineering activity", "Typed activity is available for public repositories only")
     segments = [("commits", "Commits", c["accent"]), ("pull_requests", "Pull requests", c["accent_alt"]),
-                ("reviews", "Code reviews", c["positive"]), ("issues", "Issues", c["muted"]),
-                ("undisclosed", "Private, type undisclosed", c["heat"][1])]
+                ("reviews", "Code reviews", c["positive"]), ("issues", "Issues", c["tier_gold"]),
+                ("undisclosed", "Private, type undisclosed", c["subtle"])]
     total = sum(br.values())
     parts.append(label(ctx.P, y + 10, "Composition · last 365 days"))
     bx, by, bw, bh = ctx.P, y + 26, ctx.inner, 16

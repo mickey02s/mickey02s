@@ -36,7 +36,7 @@ def achievements(m: dict, ctx: Ctx) -> str:
         hero_lines = wrap(hero.get("description", ""), hero_w - 40, T_BODY)
         hero_h = 132 + 22 * len(hero_lines)
         parts.append(rect(P, y, hero_w, hero_h, rx=14, fill=c["surface_alt"], stroke=c[tone], stroke_width=1.5))
-        tier_txt = f"{tier.upper()} TIER" + (f" · x{hero['tier']}" if hero["tier"] > 1 else "")
+        tier_txt = f"{tier.upper()} TIER" if tier != "default" else (f"TIER x{hero['tier']}" if hero["tier"] > 1 else "UNLOCKED")
         parts.append(text(P + 20, y + 32, tier_txt, class_="mono b", fill=c[tone], font_size=T_SMALL, letter_spacing="0.08em"))
         parts.append(text(P + 20, y + 72, hero["name"], class_="tx b", font_size=32, letter_spacing="-0.01em"))
         for i, ln in enumerate(hero_lines):
@@ -52,7 +52,8 @@ def achievements(m: dict, ctx: Ctx) -> str:
             tname = _tier(item)
             parts.append(text(lx, yy + 22, item["name"], class_="tx b", font_size=T_LEAD))
             badge = "Unlocked" if tname == "default" else tname.capitalize() + (f" · x{item['tier']}" if item["tier"] > 1 else "")
-            parts.append(text(lx + lw, yy + 22, badge, class_="mono", fill=c[TIER_TONE[tname]], font_size=T_SMALL, text_anchor="end"))
+            parts.append(text(lx + lw, yy + 22, badge, class_="mono", fill=c["muted" if tname == "default" else TIER_TONE[tname]],
+                              font_size=T_SMALL, text_anchor="end"))
             desc = item.get("description", "")
             for j, ln in enumerate(wrap(desc, lw, T_SMALL)[:2] if desc else []):
                 parts.append(text(lx, yy + 44 + j * 18, ln, class_="sb", font_size=T_SMALL))

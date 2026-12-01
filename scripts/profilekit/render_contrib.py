@@ -113,7 +113,8 @@ def heatmap(m: dict, ctx: Ctx, snake_mode: bool = False) -> str:
             y += 30
             parts.append(g([lg], transform=f"translate({num(ctx.P)} {num(y)})"))
         nt, y = note(ctx, y + 26, "Levels are quartiles of active days; numbers give each level's daily range. "
-                                  "The outlined cell is today.")
+                                  "The outlined cell is today. Snapshot from the daily refresh, so GitHub's live "
+                                  "graph may be slightly ahead.")
         parts.append(nt)
     desc = (f"{'Animated snake over the' if snake_mode else 'Daily'} contribution calendar for the 53 weeks ending "
             f"{m['as_of'].isoformat()}: {total} contributions.")
@@ -323,21 +324,35 @@ def rolling(m: dict, ctx: Ctx) -> str:
     return finish(ctx, y + 26, "Rolling 30 and 90 day activity", desc, parts)
 
 
+def _percentages(values: List[int]) -> List[int]:
+    """Whole percentages that sum to 100 (largest-remainder method); all zeros stay zero."""
+    total = sum(values)
+    if not total:
+        return [0] * len(values)
+    raw = [v * 100 / total for v in values]
+    floors = [int(r) for r in raw]
+    for i in sorted(range(len(raw)), key=lambda i: (-(raw[i] - floors[i]), i))[:100 - sum(floors)]:
+        floors[i] += 1
+    return floors
+
+
 # --- Patterns --------------------------------------------------------------------------------
 
 def _hbars(ctx: Ctx, rows, x: float, y: float, w: float, tone: str, label_w: float = 44, row_h: float = 27,
            fmt=fmt_int) -> Tuple[List[str], float]:
-    peak = max([v for _, v in rows] + [1])
-    value_w = max(text_width(fmt(v), T_SMALL) for _, v in rows) + 12
+    """rows: (name, value) or (name, value, display text)."""
+    rows = [(r[0], r[1], r[2] if len(r) > 2 else fmt(r[1])) for r in rows]
+    peak = max([v for _, v, _ in rows] + [1])
+    value_w = max(text_width(shown, T_SMALL) for _, _, shown in rows) + 12
     bar_w = w - label_w - value_w
     parts = []
-    for i, (name, v) in enumerate(rows):
+    for i, (name, v, shown) in enumerate(rows):
         yy = y + i * row_h
         parts.append(text(x, yy + 13, name, class_="mu", font_size=T_SMALL))
         parts.append(rect(x + label_w, yy + 2, bar_w, 12, rx=6, fill=ctx.c["heat"][0]))
         if v:
             parts.append(rect(x + label_w, yy + 2, max(bar_w * v / peak, 6), 12, rx=6, fill=ctx.c[tone]))
-        parts.append(text(x + w, yy + 13, fmt(v), class_="mono tx", font_size=T_SMALL, text_anchor="end"))
+        parts.append(text(x + w, yy + 13, shown, class_="mono tx", font_size=T_SMALL, text_anchor="end"))
     return parts, y + len(rows) * row_h
 
 
@@ -369,14 +384,14 @@ def patterns(m: dict, ctx: Ctx) -> str:
                               text_anchor="middle"))
         left_end = base + 26
     week = m["weekday"]
-    total = sum(week) or 1
+    shares = _percentages(week)
     if ctx.wide:
         rx, ry, rw = ctx.P + left_w + 40, y, ctx.inner - left_w - 40
     else:
         rx, ry, rw = ctx.P, left_end + 18, ctx.inner
     parts.append(label(rx, ry + 10, "Share by weekday"))
-    hb, end = _hbars(ctx, list(zip(WEEKDAYS, week)), rx, ry + 30, rw, "accent_alt",
-                     fmt=lambda v: f"{v / total * 100:.0f}%")
+    rows = [(name, v, f"{share}%") for name, v, share in zip(WEEKDAYS, week, shares)]
+    hb, end = _hbars(ctx, rows, rx, ry + 30, rw, "accent_alt")
     parts += hb
     y = max(left_end, end) + 18
     nt, y = note(ctx, y, f"{MONTHS[m['as_of'].month - 1]} is partial. Weekday shares cover the last 365 days.")

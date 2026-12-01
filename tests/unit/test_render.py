@@ -58,12 +58,18 @@ class RenderTests(unittest.TestCase):
         self.assertIn("Pull requests opened", overview)
         self.assertIn("Active days", overview)
 
-    def test_featured_work_shows_case_study_fields(self):
-        svg = self.assets["assets/portfolio/products-dark.svg"]
-        product = json.loads((CONFIG / "profile.json").read_text())["products"][0]
-        self.assertIn("ROLE", svg)
-        self.assertIn(product["stack"][0], svg)
-        self.assertIn(product["status"].upper(), svg)
+    def test_featured_work_shows_optional_case_study_fields(self):
+        self.assertNotIn("ROLE", self.assets["assets/portfolio/products-dark.svg"])
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp)
+            for name in ("theme.json", "README.template.md"):
+                (cfg / name).write_text((CONFIG / name).read_text())
+            profile = json.loads((CONFIG / "profile.json").read_text())
+            profile["products"][0].update(summary="A sample product.", role="Lead", stack=["Java"], status="Live")
+            (cfg / "profile.json").write_text(json.dumps(profile))
+            svg = render_all(self.metrics, cfg)[0]["assets/portfolio/products-dark.svg"]
+        for expected in ("ROLE", "A sample product.", ">Java<", "LIVE"):
+            self.assertIn(expected, svg)
 
     def test_achievements_distinguish_official_and_custom(self):
         svg = self.assets["assets/achievements/achievements-light.svg"]

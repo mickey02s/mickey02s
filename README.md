@@ -9,7 +9,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/overview-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/analytics/overview-light.svg">
-  <img alt="Engineering overview: 2,767 lifetime contributions, 2,643 in 2026 so far, 2,643 in the last 365 days; 2 public pull requests opened, 1 merged." src="assets/analytics/overview-light.svg" width="100%">
+  <img alt="Engineering overview: 2,770 lifetime contributions, 2,646 in 2026 so far, 2,646 in the last 365 days; 2 public pull requests opened, 1 merged." src="assets/analytics/overview-light.svg" width="100%">
 </picture>
 
 ## Contribution intelligence
@@ -17,7 +17,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/heatmap-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contributions/heatmap-light.svg">
-  <img alt="Contribution heatmap for the last 53 weeks: 2,643 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
+  <img alt="Contribution heatmap for the last 53 weeks: 2,646 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
 </picture>
 
 <picture>

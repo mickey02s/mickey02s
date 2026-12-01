@@ -109,7 +109,7 @@ def overview(m: dict, ctx: Ctx) -> str:
         ]),
     ]
     tw, th, gap = (W - 2 * PAD - 3 * 12) / 4, 96, 12
-    h = 64 + len(rows) * (26 + th + 18) + 34
+    h = 64 + len(rows) * (26 + th + 18) + 30
     parts = frame(ctx, h, "Engineering overview", f"GitHub data as of {fmt_date(as_of)}")
     y = 64
     for heading, tiles in rows:
@@ -118,8 +118,7 @@ def overview(m: dict, ctx: Ctx) -> str:
         for i, (t, v, sub, scope) in enumerate(tiles):
             parts.append(tile(ctx, PAD + i * (tw + gap), y, tw, th, t, v, sub, scope))
         y += th + 18
-    parts.append(note(h - 30, "Public counts come from GitHub search with is:public. Work in private repositories is visible only"))
-    parts.append(note(h - 14, "as anonymous daily contribution counts; its type (commit, PR, review) is not disclosed. See docs/DATA-SOURCES.md."))
+    parts.append(note(h - 16, "Public counts: GitHub search with is:public. Private-repository work appears only as anonymous daily counts."))
     desc = (f"Lifetime contributions {m['lifetime']}, {as_of.year} year to date {ytd['current']}, last 365 days {m['total365']}; "
             f"public pull requests opened {pt['pull_requests_opened']}, merged {pt['pull_requests_merged']}.")
     return document(W, h, "Engineering overview", desc, parts, css(ctx))
@@ -168,7 +167,7 @@ def engineering(m: dict, ctx: Ctx) -> str:
     parts.append(label(PAD, 176, "Public activity by month"))
     gx, gy, row_h = PAD + 120, 196, 30
     col_w = (W - PAD - 70 - gx) / 12
-    peak = max([v for kind in by_month.values() for v in kind.values()] + [1])
+    peak = max([v for kind in by_month.values() for v in kind.values()] + [20])
     for j, key in enumerate(months):
         parts.append(text(gx + j * col_w + col_w / 2, gy + 4 * row_h + 4, MONTHS[int(key[5:]) - 1], class_="sb",
                           font_size=10.5, text_anchor="middle"))

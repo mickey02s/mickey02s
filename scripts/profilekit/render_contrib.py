@@ -126,12 +126,12 @@ def isometric(m: dict, ctx: Ctx) -> str:
         parts.append(polygon(left, fill=ctx.c["iso_left"][lvl]))
         parts.append(polygon(right, fill=ctx.c["iso_right"][lvl]))
         parts.append(polygon(top, fill=ctx.c["heat"][lvl]))
-    cons = an.consistency([(day, count) for _, _, day, count in cells])
+    cons = m["consistency"]
     stats = [
-        ("Contributions", fmt_int(sum(c for *_, c in cells))),
-        ("Active days", f"{cons['active_days']} / {len(cells)}"),
-        ("Active weeks", f"{cons['active_weeks']} / {cons['weeks']}"),
-        ("Median / active day", num(cons["median_active"])),
+        ("Contributions · 365d", fmt_int(m["total365"])),
+        ("Active days · 365d", f"{cons['active_days']} / {cons['days']}"),
+        ("Active weeks · 52w", f"{cons['active_weeks']} / {cons['weeks']}"),
+        ("Median per active day", num(cons["median_active"])),
     ]
     sx = W - PAD - 190
     parts.append(label(sx, 92, "Window summary"))
@@ -305,7 +305,7 @@ def patterns(m: dict, ctx: Ctx) -> str:
 # --- Trends ----------------------------------------------------------------------------------
 
 def trends(m: dict, ctx: Ctx) -> str:
-    h = 330
+    h = 346
     parts = frame(ctx, h, "Trends, streaks and consistency", f"As of {fmt_date(m['as_of'])}")
     years = m["years"]
     peak = max([t for _, t in years] + [1])
@@ -345,7 +345,7 @@ def trends(m: dict, ctx: Ctx) -> str:
         x = rx + (i % 3) * (tw + gap)
         y = 72 + (i // 3) * (th + gap)
         parts.append(tile(ctx, x, y, tw, th, t, v, sub, scope, value_size=24))
-    parts.append(text(rx, h - 34, dtxt.replace("previous", "same period last year", 1), class_=tone, font_size=12))
+    parts.append(text(rx, h - 38, dtxt.replace("previous", "same period last year", 1), class_=tone, font_size=12))
     parts.append(note(h - 14, "Streaks count consecutive UTC days with at least one contribution; an empty today does not break the current streak."))
     desc = (f"Yearly contribution totals, current streak {s['current']} days, longest streak {s['longest']} days, "
             f"{c['active_days']} active days in the last 365.")

@@ -30,8 +30,7 @@ def _milestone(values: List[int], current: int, label: str, unit: str) -> dict:
     reached = [v for v in values if current >= v]
     upcoming = [v for v in values if current < v]
     nxt: Optional[int] = upcoming[0] if upcoming else None
-    base = reached[-1] if reached else 0
-    progress = 1.0 if nxt is None else (current - base) / float(nxt - base)
+    progress = 1.0 if nxt is None else current / float(nxt)
     return {"label": label, "unit": unit, "current": current, "reached": reached[-1] if reached else None,
             "next": nxt, "progress": round(max(0.0, min(progress, 1.0)), 3)}
 
@@ -64,11 +63,11 @@ def build(metrics: dict, profile: dict) -> dict:
     pt = metrics["public_totals"]
     active_years = sum(1 for _, t in years if t > 0)
     milestones = [
-        _milestone(ms_cfg.get("lifetime_contributions", []), lifetime, "Lifetime contributions", "contributions"),
-        _milestone(ms_cfg.get("rolling_year_contributions", []), total365, "Rolling 365 days", "contributions"),
+        _milestone(ms_cfg.get("lifetime_contributions", []), lifetime, "Lifetime contributions", "total"),
+        _milestone(ms_cfg.get("rolling_year_contributions", []), total365, "Rolling 365 days", "total"),
         _milestone(ms_cfg.get("longest_streak_days", []), streak["longest"], "Longest streak", "days"),
         _milestone(ms_cfg.get("active_years", []), active_years, "Active years", "years"),
-        _milestone(ms_cfg.get("public_merged_pull_requests", []), pt["pull_requests_merged"], "Public merged PRs", "pull requests"),
+        _milestone(ms_cfg.get("public_merged_pull_requests", []), pt["pull_requests_merged"], "Public merged PRs", "merged"),
     ]
 
     return {

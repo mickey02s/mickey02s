@@ -54,9 +54,9 @@ def achievements(m: dict, ctx: Ctx) -> str:
         parts.append(rect(x, y, tw, 136, rx=10, fill=c["surface_alt"], stroke=c["border"]))
         parts.append(text(x + 14, y + 24, item["label"], class_="mu", font_size=12))
         reached = item["reached"]
-        parts.append(text(x + 14, y + 58, f"{fmt_int(reached)}+" if reached else "—",
-                          class_="tx b" if reached else "sb b", font_size=26))
-        parts.append(text(x + 14, y + 78, item["unit"] if reached else "first milestone pending", class_="sb", font_size=11))
+        parts.append(text(x + 14, y + 58, fmt_int(item["current"]), class_="tx b", font_size=26))
+        parts.append(text(x + 14, y + 78, f"{item['unit']} · ≥ {fmt_int(reached)}" if reached else "first milestone pending",
+                          class_="sb", font_size=11))
         parts.append(bar_track(ctx, x + 14, y + 96, tw - 28, 6, item["progress"], tone="accent"))
         nxt = f"next {fmt_int(item['next'])} · {item['progress'] * 100:.0f}%" if item["next"] else "highest milestone reached"
         parts.append(text(x + 14, y + 122, nxt, class_="mono sb", font_size=10.5))
@@ -107,7 +107,7 @@ def products(m: dict, ctx: Ctx) -> str:
     c = ctx.c
     prods = m["profile"]["products"]
     org = m["profile"]["organization"]
-    h = 214
+    h = 226
     parts = frame(ctx, h, "Products", f"Digital products built at {org['short_name']}")
     gap = 12
     cw = (W - 2 * PAD - gap * (len(prods) - 1)) / len(prods)

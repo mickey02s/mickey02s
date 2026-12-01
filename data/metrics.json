@@ -4,30 +4,39 @@
   "available": true,
   "items": [
    {
+    "description": "Opened pull requests that have been merged.",
     "name": "Pull Shark",
     "slug": "pull-shark",
     "tier": 4,
-    "tier_color": "gold"
+    "tier_color": "gold",
+    "tier_name": "gold"
    },
    {
+    "description": "Coauthored commits on merged pull requests.",
     "name": "Pair Extraordinaire",
     "slug": "pair-extraordinaire",
     "tier": 1,
-    "tier_color": "default"
+    "tier_color": "default",
+    "tier_name": "default"
    },
    {
+    "description": "Gitty up!",
     "name": "Quickdraw",
     "slug": "quickdraw",
     "tier": 1,
-    "tier_color": "default"
+    "tier_color": "default",
+    "tier_name": "default"
    },
    {
+    "description": "You want it? You merge it.",
     "name": "YOLO",
     "slug": "yolo",
     "tier": 1,
-    "tier_color": "default"
+    "tier_color": "default",
+    "tier_name": "default"
    }
-  ]
+  ],
+  "url": "https://github.com/mickey02s?tab=achievements"
  },
  "as_of": "2026-12-01",
  "calendar": {

@@ -2,7 +2,7 @@
   "login": "mickey02s",
   "name": "Mihai Dodi",
   "headline": "Software Engineering · Architecture · Innovation",
-  "tagline": "Building digital products at Innovio.",
+  "tagline": "Building digital products at Innovio · Chișinău, Moldova",
   "focus_areas": [
     "System Architecture",
     "Backend Engineering",
@@ -26,9 +26,9 @@
     {"discipline": "AI engineering", "icon": "spark", "items": ["Agent orchestration", "Claude Code", "n8n", "Workflow automation", "AI-assisted engineering"]}
   ],
   "products": [
-    {"name": "Marketly", "domain": "Digital Marketplace", "glyph": "market"},
-    {"name": "Kinoria", "domain": "Family Management", "glyph": "family"},
-    {"name": "GoLux", "domain": "Mobility", "glyph": "mobility"}
+    {"name": "Marketly", "domain": "Digital Marketplace", "glyph": "market", "status": "In development", "summary": "Moldovan online marketplace with web, iOS and Android clients on one reactive Java backend.", "role": "Technical lead · architecture & product decisions", "stack": ["Spring WebFlux", "PostgreSQL", "SwiftUI", "Kotlin"]},
+    {"name": "Kinoria", "domain": "Family Management", "glyph": "family", "status": "Pre-launch", "summary": "Parenting and family-management app for Moldova (RO/RU): native iOS, Android and web on one design system.", "role": "Product owner · architecture", "stack": ["SwiftUI", "Jetpack Compose", "React"]},
+    {"name": "GoLux", "domain": "Mobility", "glyph": "mobility", "status": "In development", "summary": "Car rental website and content admin for a Chișinău rental company, backed by a role-based reactive API.", "role": "Backend architecture & API", "stack": ["Spring WebFlux", "PostgreSQL", "Redis"]}
   ],
   "milestones": {
     "lifetime_contributions": [100, 500, 1000, 2500, 5000, 10000],
@@ -36,5 +36,9 @@
     "longest_streak_days": [7, 14, 30, 60, 100],
     "active_years": [1, 3, 5, 7, 10],
     "public_merged_pull_requests": [1, 10, 50, 100]
-  }
+  },
+  "links": [
+    {"label": "Website", "url": "https://innovio.md"},
+    {"label": "Innovio on GitHub", "url": "https://github.com/Innovio-tech"}
+  ]
 }

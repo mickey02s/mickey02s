@@ -48,6 +48,23 @@ class RenderTests(unittest.TestCase):
         self.assertIn(f"{self.view['lifetime']:,}", overview)
         self.assertIn(">14<", overview)  # public PRs opened
 
+    def test_zero_public_counts_are_omitted(self):
+        m = synthetic_metrics()
+        m["public_totals"].update(stars=0, pull_requests_reviewed=0, issues_opened=0)
+        assets, _ = render_all(m, CONFIG)
+        overview = assets["assets/analytics/overview-dark.svg"]
+        self.assertNotIn("Stars received", overview)
+        self.assertNotIn("Pull requests reviewed", overview)
+        self.assertIn("Pull requests opened", overview)
+        self.assertIn("Active days", overview)
+
+    def test_featured_work_shows_case_study_fields(self):
+        svg = self.assets["assets/portfolio/products-dark.svg"]
+        product = json.loads((CONFIG / "profile.json").read_text())["products"][0]
+        self.assertIn("ROLE", svg)
+        self.assertIn(product["stack"][0], svg)
+        self.assertIn(product["status"].upper(), svg)
+
     def test_achievements_distinguish_official_and_custom(self):
         svg = self.assets["assets/achievements/achievements-light.svg"]
         self.assertIn("SOURCE: PUBLIC GITHUB PROFILE", svg)
@@ -92,6 +109,23 @@ class ReadmeTests(unittest.TestCase):
     def test_unknown_asset_rejected(self):
         with self.assertRaises(UnsafeContent):
             render_readme("{{asset:nope/x|alt}}", render_all(synthetic_metrics(), CONFIG)[1])
+
+    def test_conditional_blocks(self):
+        view = render_all(synthetic_metrics(), CONFIG)[1]
+        tpl = "a{{if:has_public_code}}\nB\n{{endif:has_public_code}}\nc"
+        self.assertEqual(render_readme(tpl, view), "aB\nc")
+        m = synthetic_metrics()
+        m["languages"] = {"source_repositories": 0, "items": []}
+        self.assertEqual(render_readme(tpl, render_all(m, CONFIG)[1]), "ac")
+        with self.assertRaises(UnsafeContent):
+            render_readme("{{if:nope}}x{{endif:nope}}", view)
+
+    def test_profile_links_validated(self):
+        view = render_all(synthetic_metrics(), CONFIG)[1]
+        self.assertIn("](https://", render_readme("{{links}}", view))
+        view["profile"] = {**view["profile"], "links": [{"label": "x", "url": "javascript:alert(1)"}]}
+        with self.assertRaises(UnsafeContent):
+            render_readme("{{links}}", view)
 
     def test_check_readme_flags_missing_and_remote(self):
         with tempfile.TemporaryDirectory() as tmp:

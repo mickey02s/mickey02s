@@ -20,7 +20,7 @@ _LOGIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 _REPO = re.compile(r"^[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}$")
 _LABEL = re.compile(r"^[A-Za-z0-9 .+#'()&/-]{1,48}$")
 _HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
-_ASSET_PATH = re.compile(r"^assets/[a-z0-9_-]+/[a-z0-9_-]+-(dark|light)\.svg$")
+_ASSET_PATH = re.compile(r"^assets/[a-z0-9_-]+/[a-z0-9_-]+-(narrow|medium|wide)-(dark|light)\.svg$")
 
 SECRET_PATTERNS = [
     re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}"),

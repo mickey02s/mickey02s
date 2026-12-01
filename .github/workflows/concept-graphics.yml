@@ -1,0 +1,53 @@
+name: Concept graphics (preview only)
+
+# Runs only on the design/concepts branch. Generates the snake and 3D graphics
+# for the visual concepts and uploads them as an artifact. Nothing is committed.
+on:
+  push:
+    branches: [design/concepts]
+    paths: [.github/workflows/concept-graphics.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: concept-graphics
+  cancel-in-progress: true
+
+jobs:
+  graphics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Snake (Platane/snk, SVG only)
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: mickey02s
+          outputs: |
+            out/snake-github-dark.svg?palette=github-dark
+            out/snake-github-light.svg?palette=github-light
+            out/snake-a-dark.svg?palette=github-dark&color_snake=#B57BFF&color_dots=#161B2E,#1E3A8A,#2563EB,#3B82F6,#60A5FA
+            out/snake-a-light.svg?palette=github-light&color_snake=#7C3AED&color_dots=#E8EDF7,#BFD4FF,#7DA9FF,#3B7BF6,#1D4ED8
+            out/snake-b-dark.svg?palette=github-dark&color_snake=#FF3DCB&color_dots=#161B22,#0E4B5A,#0891B2,#22D3EE,#A5F3FC
+            out/snake-b-light.svg?palette=github-light&color_snake=#C026D3&color_dots=#EBEDF0,#A5F3FC,#22D3EE,#0891B2,#155E75
+            out/snake-c-dark.svg?palette=github-dark&color_snake=#E9C46A&color_dots=#1A1D23,#3B3A5C,#5E5A9C,#8B7FD6,#C4B5FD
+            out/snake-c-light.svg?palette=github-light&color_snake=#B7791F&color_dots=#EEF0F4,#D9D4F5,#B3A8EC,#8B7FD6,#5B4FB3
+
+      - name: 3D contributions (yoshi389111/github-profile-3d-contrib)
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: mickey02s
+
+      - name: Collect
+        run: |
+          mkdir -p out/3d
+          cp profile-3d-contrib/*.svg out/3d/
+          ls -la out out/3d
+
+      - name: Upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: concept-graphics
+          path: out
+          retention-days: 7

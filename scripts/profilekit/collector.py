@@ -82,6 +82,28 @@ _ACHIEVEMENT = re.compile(
 )
 
 
+_META = re.compile(r'<meta (?:property|name)="(og:image|twitter:description)" content="([^"]{1,300})"')
+_DESCRIPTION = re.compile(r"^[A-Za-z0-9 ,.'()&/!?-]{3,140}$")
+_TIER_IMAGE = re.compile(r"/assets/([a-z0-9-]+?)-(default|bronze|silver|gold)-[0-9a-f]+\.png$")
+
+
+def parse_achievement_detail(html: str, login: str, slug: str) -> dict:
+    """Official description and tier name from the public achievement page's social-card metadata."""
+    meta = {k: v for k, v in _META.findall(html)}
+    out = {}
+    desc = meta.get("twitter:description", "").replace("&#39;", "'").replace("&amp;", "&")
+    prefix = f"@{login} "
+    if desc.startswith(prefix):
+        desc = desc[len(prefix):]
+        desc = desc[:1].upper() + desc[1:]
+    if _DESCRIPTION.match(desc):
+        out["description"] = desc
+    image = _TIER_IMAGE.search(meta.get("og:image", ""))
+    if image and image.group(1) == slug:
+        out["tier_name"] = image.group(2)
+    return out
+
+
 def _user(data: dict) -> dict:
     user = data.get("user")
     if not isinstance(user, dict):
@@ -188,7 +210,15 @@ def collect(client: GitHubClient, login: str, as_of: dt.date, privacy: dict) -> 
     if privacy.get("fetch_public_achievements", True):
         try:
             items = parse_achievements(client.fetch_public_html(f"https://github.com/{login}?tab=achievements"))
-            achievements = {"available": bool(items), "items": items}
+            for item in items:
+                try:
+                    page = client.fetch_public_html(
+                        f"https://github.com/{login}?achievement={item['slug']}&tab=achievements")
+                    item.update(parse_achievement_detail(page, login, item["slug"]))
+                except ApiError as exc:
+                    log(f"achievement detail unavailable for {item['slug']}: {exc}")
+            achievements = {"available": bool(items), "items": items,
+                            "url": f"https://github.com/{login}?tab=achievements"}
         except ApiError as exc:
             log(f"achievements unavailable: {exc}")
 

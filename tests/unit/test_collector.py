@@ -4,7 +4,7 @@ import json
 import unittest
 
 from tests.helpers import FIXTURES, FakeClient, load_fixture
-from profilekit.collector import collect, parse_achievements
+from profilekit.collector import collect, parse_achievement_detail, parse_achievements
 from profilekit.github_api import ApiError
 from profilekit.safety import UnsafeContent
 
@@ -73,6 +73,19 @@ class CollectorTests(unittest.TestCase):
             {"slug": "pull-shark", "name": "Pull Shark", "tier": 3, "tier_color": "silver"},
             {"slug": "yolo", "name": "YOLO", "tier": 1, "tier_color": "default"},
         ])
+
+    def test_achievement_detail_parsed_from_social_metadata(self):
+        html = ('<meta property="og:image" content="https://github.githubassets.com/assets/pull-shark-gold-0123abcd.png" />'
+                '<meta name="twitter:description" content="@octo-fixture opened pull requests that have been merged." />')
+        self.assertEqual(parse_achievement_detail(html, "octo-fixture", "pull-shark"),
+                         {"description": "Opened pull requests that have been merged.", "tier_name": "gold"})
+        tagline = '<meta name="twitter:description" content="You want it? You merge it." />'
+        self.assertEqual(parse_achievement_detail(tagline, "octo-fixture", "yolo"), {"description": "You want it? You merge it."})
+
+    def test_achievement_detail_rejects_unsafe_or_mismatched(self):
+        html = ('<meta property="og:image" content="https://github.githubassets.com/assets/yolo-gold-0123.png" />'
+                '<meta name="twitter:description" content="<script>alert(1)</script>" />')
+        self.assertEqual(parse_achievement_detail(html, "octo-fixture", "pull-shark"), {})
 
     def test_achievements_failure_is_marked_unavailable(self):
         m, _ = run(fail_achievements=True)

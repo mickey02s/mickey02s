@@ -47,7 +47,7 @@ def synthetic_metrics(as_of: str = "2024-03-01", start: str = "2022-01-01") -> d
             {"name": "Shell", "bytes": 1000, "color": "#89E051"},
         ]},
         "achievements": {"available": True, "items": [
-            {"slug": "pull-shark", "name": "Pull Shark", "tier": 2, "tier_color": "bronze"},
+            {"slug": "pull-shark", "name": "Pull Shark", "tier": 2, "tier_color": "bronze", "tier_name": "bronze", "description": "Opened pull requests that have been merged."},
             {"slug": "yolo", "name": "YOLO", "tier": 1, "tier_color": "default"},
         ]},
         "privacy": {"restricted_counts_published": True},
@@ -108,4 +108,6 @@ class FakeClient:
         from profilekit.github_api import ApiError
         if self.fail_achievements:
             raise ApiError("HTTP 503", 503)
+        if "achievement=" in url:
+            raise ApiError("HTTP 404", 404)  # detail pages unavailable: items keep their basic fields
         return self.html

@@ -12,7 +12,7 @@ All dates are UTC calendar days as returned by GitHub. `as_of` is the refresh da
 | Public repositories, stars, languages | GraphQL `user.repositories(privacy: PUBLIC, ownerAffiliations: OWNER)` | Owned public repos; languages exclude forks and this profile repository |
 | Open-source repositories | GraphQL `repositoriesContributedTo(privacy: PUBLIC, includeUserRepositories: false)` | External public repositories |
 | Followers | GraphQL `user.followers.totalCount` | Public |
-| Official achievements | Public HTML of `https://github.com/<login>?tab=achievements` (no token sent) | GitHub has no achievements API; if the page layout changes, the panel shows "Unavailable" instead of guessing |
+| Official achievements | Public HTML of `https://github.com/<login>?tab=achievements` (names, tier multiplier) and each `?achievement=<slug>` page (GitHub's own description from `twitter:description`, tier name from the `og:image` file name). No token is sent | GitHub has no achievements API; if the markup changes, the panel shows "Unavailable" instead of guessing |
 
 ## Definitions
 
@@ -27,6 +27,14 @@ All dates are UTC calendar days as returned by GitHub. `as_of` is the refresh da
 - **Heatmap levels**: quartiles of non-zero days in the window (GitHub-style five levels).
 - **Contribution type breakdown**: public typed counts for the last 365 days; the remainder of the calendar total is shown as "Private / type not disclosed".
 - **Milestones**: fixed thresholds from `config/profile.json` evaluated against the numbers above. They are portfolio markers, not GitHub achievements.
+
+## Achievements and tiers
+
+The panel shows the tier GitHub displays (for example *Pull Shark, gold, x4*) and GitHub's description
+("Opened pull requests that have been merged."). GitHub's documentation does not publish tier thresholds;
+community lists cite 2 / 16 / 128 / 1024 merged pull requests, but this is not official. Achievements may also
+count private contributions when the owner allows it. The profile therefore never derives a pull-request count
+from a tier.
 
 ## Known limitations
 

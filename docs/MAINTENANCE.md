@@ -6,6 +6,8 @@
 | Change text, technologies, products | Edit `config/profile.json`, then `python3 scripts/refresh.py --offline` and commit |
 | Change README layout | Edit `config/README.template.md` (never `README.md` directly) |
 | Change colours | Edit `config/theme.json`; the validator rejects colours outside the palette |
+| Change technologies | Edit `stack` in `config/profile.json`; brand icons must exist in `config/icons.json` (Simple Icons, CC0), otherwise use a line `glyph` |
+| Asset naming | `assets/<group>/<panel>-<narrow\|medium\|wide>-<dark\|light>.svg`; every panel needs all six variants |
 | Update actions | Dependabot opens weekly PRs; keep full commit SHAs with the version comment |
 
 ## Failure handling

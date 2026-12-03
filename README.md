@@ -34,7 +34,7 @@ At **[Innovio](https://innovio.md)** I lead product engineering, with security, 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/overview-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/analytics/overview-light.svg">
-  <img alt="Engineering overview: 2,786 lifetime contributions, 2,662 in 2026 so far, 2,662 in the last 365 days, 63 active days." src="assets/analytics/overview-light.svg" width="100%">
+  <img alt="Engineering overview: 2,841 lifetime contributions, 2,725 in 2026 so far, 2,725 in the last 365 days, 65 active days." src="assets/analytics/overview-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -56,7 +56,7 @@ At **[Innovio](https://innovio.md)** I lead product engineering, with security, 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/heatmap-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contributions/heatmap-light.svg">
-  <img alt="Contribution heatmap for the last 53 weeks: 2,662 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
+  <img alt="Contribution heatmap for the last 53 weeks: 2,725 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -99,7 +99,7 @@ Reach out through **[innovio.md](https://innovio.md)**. Innovio Solutions builds
 ---
 
 <sub>
-Data as of 2026-12-01 (UTC), refreshed daily by GitHub Actions from the public GitHub API.
+Data as of 2026-12-03 (UTC), refreshed daily by GitHub Actions from the public GitHub API.
 Private-repository work appears only as anonymous daily contribution counts.
 Methodology: <a href="docs/DATA-SOURCES.md">data sources</a> · <a href="docs/PRIVACY.md">privacy</a> · <a href="docs/ARCHITECTURE.md">architecture</a>.
 </sub>

@@ -3,23 +3,64 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/identity/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/identity/header-light.svg">
-  <img alt="Mihai Dodi (@mickey02s): Software Engineering, Architecture, Innovation. Building digital products at Innovio in Chișinău, Moldova." src="assets/identity/header-light.svg" width="100%">
+  <img alt="Mihai Dodi (@mickey02s): Java backends, native iOS and Android, system architecture. Product engineer at Innovio in Chișinău, Moldova." src="assets/identity/header-light.svg" width="100%">
 </picture>
 
-### Hi, I'm Mihai 👋
+<p align="center">
+  <a href="#about"><b>About</b></a> ·
+  <a href="#projects"><b>Projects</b></a> ·
+  <a href="#tech-stack"><b>Tech stack</b></a> ·
+  <a href="#activity"><b>Activity</b></a> ·
+  <a href="#contact"><b>Contact</b></a>
+</p>
 
-I design and build digital products end to end, from system architecture and reactive Java backends to native iOS and Android apps, and I run the engineering platform they share.
-At **[Innovio](https://innovio.md)** I lead product engineering, with security, automation and AI agents built into the way we deliver.
+## About
 
-- 🏗️ **Architecture first:** contract-first APIs, reactive services and decisions recorded before code is written
-- 🔐 **Secure by default:** dependency and secret scanning, SBOMs and policy gates on every change
-- 🤖 **AI agent orchestration:** coding agents work from written specs; humans review, sign off and merge
-- 📱 **Full product range:** backend, web, iOS and Android, sharing one design system
+I'm Mihai, a product engineer from Chișinău, Moldova. I build software end to end: reactive Java backends, native iOS and Android apps and the web front ends in between, and I care most about how the whole system fits together.
+Day to day I lead product engineering at **[Innovio](https://innovio.md)**.
 
-> 🔭 **Now:** shipping new products on web, iOS and Android at Innovio.
-> Most of this work lives in private repositories, so on GitHub it shows up as anonymous contribution counts.
+- 🏗️ **Design before code:** clear API contracts and written decisions keep systems easy to change
+- 🔐 **Security is part of the build:** checks run automatically on every change, not as a last-minute review
+- 🧪 **Test against the real thing:** integration tests with real databases catch what mocks miss
+- 🤖 **AI as a tool, not an author:** agents help me move faster; every change still gets a human review
 
-**Find me:** [Website](https://innovio.md) · [Innovio on GitHub](https://github.com/Innovio-tech)
+> 🔭 **Now:** building new web and mobile products. That work lives in private repositories, so here it shows up only as anonymous contribution counts.
+
+### 💬 Ask me about
+
+<details>
+<summary><b>What can you help with?</b></summary>
+<br>
+
+Designing a new product's architecture, building backend services in Java and Spring, native iOS (SwiftUI) and Android (Kotlin) apps, and setting up CI pipelines with automated tests and security checks.
+</details>
+
+<details>
+<summary><b>How do you start a new backend service?</b></summary>
+<br>
+
+With the API contract (OpenAPI) and the data model, then database migrations and integration tests from the first commit. The code comes after the shape is agreed.
+</details>
+
+<details>
+<summary><b>How do you use AI in your work?</b></summary>
+<br>
+
+As a fast pair programmer for well-specified tasks. The plan, the review and the final decision stay with a person.
+</details>
+
+<details>
+<summary><b>Where can I see your code?</b></summary>
+<br>
+
+Most of my work is in private client and company repositories. The public example is this repository: the generator behind this page (see <a href="#projects">Projects</a>).
+</details>
+
+## Projects
+
+| Project | What it is |
+| --- | --- |
+| **[Profile dashboard generator](docs/ARCHITECTURE.md)**<br><sub>this repository · Python · GitHub Actions</sub> | Turns public GitHub API data into the dark and light SVG panels on this page. Refreshed daily, every SVG checked to be script-free, published atomically so a failed run never breaks the profile, covered by unit tests. Read about the [architecture](docs/ARCHITECTURE.md), [data sources](docs/DATA-SOURCES.md) and [privacy rules](docs/PRIVACY.md). |
 
 ## Tech stack
 
@@ -34,29 +75,23 @@ At **[Innovio](https://innovio.md)** I lead product engineering, with security, 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/overview-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/analytics/overview-light.svg">
-  <img alt="Engineering overview: 3,066 lifetime contributions, 2,950 in 2026 so far, 2,950 in the last 365 days, 68 active days." src="assets/analytics/overview-light.svg" width="100%">
+  <img alt="At a glance: 2,950 contributions in the last 12 months, 3,066 all time, longest streak 24 days." src="assets/analytics/overview-light.svg" width="100%">
 </picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/contributions/snake-light.svg">
-  <img alt="Animated snake traversing every active contribution day of the last 53 weeks." src="assets/contributions/snake-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/trends-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/contributions/trends-light.svg">
-  <img alt="Contributions by year, current and longest streak (24 days), and consistency metrics." src="assets/contributions/trends-light.svg" width="100%">
-</picture>
-
-<details>
-<summary><b>Full contribution analytics</b>: heatmap, rolling windows, patterns, achievements, 2026 calendar and 3D view</summary>
-<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/heatmap-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contributions/heatmap-light.svg">
   <img alt="Contribution heatmap for the last 53 weeks: 2,950 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>📊 More activity</b>: trends, rolling windows, patterns, achievements, 2026 calendar, 3D view and snake</summary>
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/trends-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/contributions/trends-light.svg">
+  <img alt="Contributions by year, current and longest streak (24 days), and consistency metrics." src="assets/contributions/trends-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -89,12 +124,19 @@ At **[Innovio](https://innovio.md)** I lead product engineering, with security, 
   <img alt="Isometric 3D landscape of daily contributions over the last 53 weeks." src="assets/contributions/isometric-light.svg" width="100%">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/contributions/snake-light.svg">
+  <img alt="Animated snake traversing every active contribution day of the last 53 weeks." src="assets/contributions/snake-light.svg" width="100%">
+</picture>
+
 </details>
 
-## Let's work together
+## Contact
 
-Need a product built, an architecture reviewed or a team set up to deliver safely with AI agents?
-Reach out through **[innovio.md](https://innovio.md)**. Innovio Solutions builds web platforms, mobile apps, SEO and UI/UX.
+Need a product built or an architecture reviewed? I'm happy to talk.
+
+**Find me:** [Website](https://innovio.md) · [Innovio on GitHub](https://github.com/Innovio-tech)
 
 ---
 

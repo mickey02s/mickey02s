@@ -1,13 +1,13 @@
 {
   "login": "mickey02s",
   "name": "Mihai Dodi",
-  "headline": "Software Engineering · Architecture · Innovation",
-  "tagline": "Building digital products at Innovio · Chișinău, Moldova",
+  "headline": "Java backends · native iOS & Android · system architecture",
+  "tagline": "Product engineer at Innovio · Chișinău, Moldova",
   "focus_areas": [
     "System Architecture",
     "Backend Engineering",
-    "DevSecOps Engineering",
-    "AI Agent Orchestration"
+    "Mobile Apps",
+    "AI-assisted Engineering"
   ],
   "organization": {
     "name": "Innovio Solutions",
@@ -16,20 +16,18 @@
     "summary": "Engineering digital products."
   },
   "technologies": [
-    {"discipline": "Backend", "icon": "server", "items": ["Java", "Spring Boot", "Spring WebFlux", "Reactive programming", "R2DBC", "REST APIs", "OpenAPI"]},
+    {"discipline": "Backend", "icon": "server", "items": ["Java", "Spring Boot", "Spring WebFlux", "R2DBC", "OpenAPI"]},
     {"discipline": "Data", "icon": "database", "items": ["PostgreSQL", "pgvector", "Redis", "Liquibase"]},
     {"discipline": "Frontend", "icon": "window", "items": ["TypeScript", "React", "Next.js"]},
     {"discipline": "Mobile", "icon": "phone", "items": ["Swift", "SwiftUI", "Kotlin", "Android"]},
-    {"discipline": "Infrastructure", "icon": "stack", "items": ["Docker", "GitHub Actions", "Linux", "Nginx", "Object storage"]},
-    {"discipline": "Quality", "icon": "check", "items": ["Testcontainers", "Integration testing", "Automated quality gates"]},
-    {"discipline": "Security", "icon": "shield", "items": ["DevSecOps", "Supply chain security", "AuthN / AuthZ", "SBOM", "Vulnerability management", "Security automation"]},
-    {"discipline": "AI engineering", "icon": "spark", "items": ["Agent orchestration", "Claude Code", "n8n", "Workflow automation", "AI-assisted engineering"]}
+    {"discipline": "Infrastructure", "icon": "stack", "items": ["Docker", "GitHub Actions", "Linux", "Nginx"]},
+    {"discipline": "Quality", "icon": "check", "items": ["Testcontainers", "Integration testing", "CI quality gates"]},
+    {"discipline": "Security", "icon": "shield", "items": ["AuthN / AuthZ", "SBOM", "Dependency scanning", "Secret scanning"]},
+    {"discipline": "AI engineering", "icon": "spark", "items": ["Claude Code", "n8n", "Agent workflows"]}
   ],
-  "products": [
-    {"name": "Marketly", "domain": "Digital Marketplace", "glyph": "market"},
-    {"name": "Kinoria", "domain": "Family Management", "glyph": "family"},
-    {"name": "GoLux", "domain": "Mobility", "glyph": "mobility"}
-  ],
+  "overview": {
+    "public_minimum": 25
+  },
   "milestones": {
     "lifetime_contributions": [100, 500, 1000, 2500, 5000, 10000],
     "rolling_year_contributions": [100, 500, 1000, 2500, 5000],

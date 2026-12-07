@@ -9,7 +9,7 @@ visible to an anonymous visitor of github.com/mickey02s.
 - Totals and dates of activity in **public** repositories.
 - Names of **public** repositories only (none are currently displayed).
 - Official achievements as shown on the public profile.
-- Owner-supplied text in `config/profile.json` (identity, technologies, products).
+- Owner-supplied text in `config/profile.json` (identity, technologies, contact links).
 
 ## What is never collected or published
 

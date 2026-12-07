@@ -43,33 +43,41 @@ class RenderTests(unittest.TestCase):
         svg = self.assets["assets/identity/header-dark.svg"]
         self.assertIn("prefers-reduced-motion", svg)
 
-    def test_numbers_rendered(self):
-        overview = self.assets["assets/analytics/overview-dark.svg"]
-        self.assertIn(f"{self.view['lifetime']:,}", overview)
-        self.assertIn(">14<", overview)  # public PRs opened
-
-    def test_zero_public_counts_are_omitted(self):
-        m = synthetic_metrics()
-        m["public_totals"].update(stars=0, pull_requests_reviewed=0, issues_opened=0)
-        assets, _ = render_all(m, CONFIG)
-        overview = assets["assets/analytics/overview-dark.svg"]
-        self.assertNotIn("Stars received", overview)
-        self.assertNotIn("Pull requests reviewed", overview)
-        self.assertIn("Pull requests opened", overview)
-        self.assertIn("Active days", overview)
-
-    def test_featured_work_shows_optional_case_study_fields(self):
-        self.assertNotIn("ROLE", self.assets["assets/portfolio/products-dark.svg"])
+    def _render_with_profile(self, metrics, **overrides):
         with tempfile.TemporaryDirectory() as tmp:
             cfg = Path(tmp)
             for name in ("theme.json", "README.template.md"):
                 (cfg / name).write_text((CONFIG / name).read_text())
             profile = json.loads((CONFIG / "profile.json").read_text())
-            profile["products"][0].update(summary="A sample product.", role="Lead", stack=["Java"], status="Live")
+            profile.update(overrides)
             (cfg / "profile.json").write_text(json.dumps(profile))
-            svg = render_all(self.metrics, cfg)[0]["assets/portfolio/products-dark.svg"]
-        for expected in ("ROLE", "A sample product.", ">Java<", "LIVE"):
-            self.assertIn(expected, svg)
+            return render_all(metrics, cfg)[0]
+
+    def test_numbers_rendered_once(self):
+        overview = self.assets["assets/analytics/overview-dark.svg"]
+        self.assertIn(f"{self.view['lifetime']:,}", overview)
+        self.assertIn(f">{self.view['total365']:,}<", overview)
+        self.assertIn(f">{self.view['streaks']['longest']} d<", overview)
+        self.assertNotIn("Active days", overview)
+
+    def test_public_counts_below_minimum_are_omitted(self):
+        m = synthetic_metrics()
+        m["public_totals"].update(stars=0, pull_requests_reviewed=0, issues_opened=0)
+        overview = self._render_with_profile(m, overview={"public_minimum": 1})["assets/analytics/overview-dark.svg"]
+        self.assertNotIn("Stars received", overview)
+        self.assertNotIn("Pull requests reviewed", overview)
+        self.assertIn("Pull requests opened", overview)
+        self.assertIn(">14<", overview)
+        strict = self._render_with_profile(m, overview={"public_minimum": 13})["assets/analytics/overview-dark.svg"]
+        self.assertIn("Pull requests opened", strict)
+        self.assertNotIn("Pull requests merged", strict)  # 12 < 13
+        none = self._render_with_profile(m, overview={"public_minimum": 1000})["assets/analytics/overview-dark.svg"]
+        self.assertNotIn("Public activity", none)
+
+    def test_profile_config_names_no_products(self):
+        profile = json.loads((CONFIG / "profile.json").read_text())
+        self.assertNotIn("products", profile)
+        self.assertFalse(any(name.startswith(("portfolio/", "architecture/")) for name in ASSETS))
 
     def test_achievements_distinguish_official_and_custom(self):
         svg = self.assets["assets/achievements/achievements-light.svg"]

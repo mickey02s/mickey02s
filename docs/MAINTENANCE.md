@@ -3,7 +3,7 @@
 | Task | How |
 |---|---|
 | Refresh now | Actions → *Refresh profile* → *Run workflow* |
-| Change text, technologies, products | Edit `config/profile.json` (products carry `summary`, `role`, `stack`, `status`; contact `links` are https-only), then `python3 scripts/refresh.py --offline` and commit |
+| Change text, technologies, links | Edit `config/profile.json` (contact `links` are https-only; `overview.public_minimum` hides public counts below that number), then `python3 scripts/refresh.py --offline` and commit |
 | Change the intro, "Now" line or section order | Edit `config/README.template.md`; `{{if:has_public_code}}…{{endif:has_public_code}}` hides panels that would only show empty data |
 | Change README layout | Edit `config/README.template.md` (never `README.md` directly) |
 | Change colours | Edit `config/theme.json`; the validator rejects colours outside the palette |

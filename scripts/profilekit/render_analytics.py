@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import math
 
 from .components import PAD, W, Ctx, css, frame, label, note, pill, pill_width, tile, unavailable
@@ -81,18 +82,24 @@ def header(m: dict, ctx: Ctx) -> str:
 # --- Executive overview ----------------------------------------------------------------------
 
 def overview(m: dict, ctx: Ctx) -> str:
-    """Headline numbers. Public tiles whose value is zero are left out rather than shown as 0."""
+    """Headline numbers. Each number appears once; small public counts are left out rather than shown.
+
+    ``profile.overview.public_minimum`` (default 1) is the smallest public count worth a tile: a profile with
+    few public pull requests reads better without a tile that says "1".
+    """
     pt = m["public_totals"]
     as_of = m["as_of"]
-    ytd = m["ytd"]
     first = m["years"][0][0] if m["years"] else as_of.year
     start365 = m["last365"][0][0]
-    cons = m["consistency"]
+    streaks = m["streaks"]
+    current_since = (f"since {fmt_date(dt.date.fromisoformat(streaks['current_start']), False)}"
+                     if streaks["current"] else "no active streak")
+    minimum = max(1, int(m["profile"].get("overview", {}).get("public_minimum", 1)))
     contributions = [
-        ("Total contributions", fmt_int(m["lifetime"]), f"{first} – {as_of.year}", "LIFETIME"),
-        (f"{as_of.year} contributions", fmt_int(ytd["current"]), f"Jan 1 – {fmt_date(as_of, False)}", "YTD"),
-        ("Last 365 days", fmt_int(m["total365"]), f"since {fmt_date(start365)}", "ROLLING"),
-        ("Active days", fmt_int(cons["active_days"]), f"{cons['active_ratio']:g}% of the last 365", "365D"),
+        ("Last 12 months", fmt_int(m["total365"]), f"since {fmt_date(start365)}", "ROLLING"),
+        ("All time", fmt_int(m["lifetime"]), f"since {first}", "LIFETIME"),
+        ("Longest streak", f"{streaks['longest']} d", "consecutive active days", "BEST"),
+        ("Current streak", f"{streaks['current']} d", current_since, "NOW"),
     ]
     public_candidates = [
         ("Pull requests opened", pt["pull_requests_opened"], "authored, public", "LIFETIME"),
@@ -104,13 +111,13 @@ def overview(m: dict, ctx: Ctx) -> str:
         ("Followers", pt["followers"], "GitHub followers", "NOW"),
         ("Open source", pt["open_source_repositories"], "external repos contributed to", "LIFETIME"),
     ]
-    public = [(t, fmt_int(v), sub, scope) for t, v, sub, scope in public_candidates if v]
-    rows = [("Contributions · all repositories (private work as anonymous counts)", contributions)]
+    public = [(t, fmt_int(v), sub, scope) for t, v, sub, scope in public_candidates if v >= minimum]
+    rows = [("Contributions · private work included as anonymous counts", contributions)]
     for i in range(0, len(public), 4):
         rows.append(("Public activity & footprint" if i == 0 else "", public[i:i + 4]))
     tw, th, gap = (W - 2 * PAD - 3 * 12) / 4, 96, 12
     h = 64 + sum((28 if heading else 0) + th + 18 for heading, _ in rows) + 30
-    parts = frame(ctx, h, "Engineering overview", f"GitHub data as of {fmt_date(as_of)}")
+    parts = frame(ctx, h, "At a glance", f"GitHub data as of {fmt_date(as_of)}")
     y = 64
     for heading, tiles in rows:
         if heading:
@@ -119,12 +126,12 @@ def overview(m: dict, ctx: Ctx) -> str:
         for i, (t, v, sub, scope) in enumerate(tiles):
             parts.append(tile(ctx, PAD + i * (tw + gap), y, tw, th, t, v, sub, scope))
         y += th + 18
-    parts.append(note(h - 16, "Public counts: GitHub search with is:public; zero-value public counts are omitted. "
+    parts.append(note(h - 16, "Streaks count consecutive UTC days with at least one contribution. "
                               "Private work appears only as anonymous daily counts."))
-    shown = "; ".join(f"{t.lower()} {v}" for t, v, _, _ in public) or "no public pull requests, issues or stars yet"
-    desc = (f"Lifetime contributions {m['lifetime']}, {as_of.year} year to date {ytd['current']}, last 365 days {m['total365']}, "
-            f"{cons['active_days']} active days. Public: {shown}.")
-    return document(W, h, "Engineering overview", desc, parts, css(ctx))
+    shown = "; ".join(f"{t.lower()} {v}" for t, v, _, _ in public) or "not shown"
+    desc = (f"Last 12 months {m['total365']} contributions, {m['lifetime']} all time since {first}, "
+            f"longest streak {streaks['longest']} days, current streak {streaks['current']} days. Public counts: {shown}.")
+    return document(W, h, "At a glance", desc, parts, css(ctx))
 
 
 # --- Engineering analytics -------------------------------------------------------------------

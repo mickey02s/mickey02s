@@ -29,8 +29,6 @@ ASSETS: Dict[str, Renderer] = {
     "analytics/engineering": ra.engineering,
     "achievements/achievements": rs.achievements,
     "technologies/stack": rs.technologies,
-    "portfolio/products": rs.products,
-    "architecture/architecture": rs.architecture,
 }
 MODES = ("dark", "light")
 
@@ -102,7 +100,6 @@ def render_readme(template: str, view: dict) -> str:
 
     template = _IF.sub(condition, template)
     pt = view["public_totals"]
-    products = view["profile"]["products"]
     values = {
         "as_of": view["as_of"].isoformat(),
         "lifetime": f"{view['lifetime']:,}",
@@ -117,8 +114,6 @@ def render_readme(template: str, view: dict) -> str:
         "org_url": view["profile"]["organization"]["url"],
         "login": view["login"],
         "links": _links(view["profile"]),
-        "product_names": ", ".join(p["name"] for p in products),
-        "products_alt": " ".join(f"{p['name']} ({p['domain']}): {p.get('summary', '')}" for p in products),
     }
     text = _VAR.sub(lambda mt: values[mt.group(1)], template)
     return _PICTURE.sub(picture, text)

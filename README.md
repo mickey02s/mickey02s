@@ -8,7 +8,6 @@
 
 <p align="center">
   <a href="#about"><b>About</b></a> ·
-  <a href="#projects"><b>Projects</b></a> ·
   <a href="#tech-stack"><b>Tech stack</b></a> ·
   <a href="#activity"><b>Activity</b></a> ·
   <a href="#contact"><b>Contact</b></a>
@@ -48,19 +47,6 @@ With the API contract (OpenAPI) and the data model, then database migrations and
 
 As a fast pair programmer for well-specified tasks. The plan, the review and the final decision stay with a person.
 </details>
-
-<details>
-<summary><b>Where can I see your code?</b></summary>
-<br>
-
-Most of my work is in private client and company repositories. The public example is this repository: the generator behind this page (see <a href="#projects">Projects</a>).
-</details>
-
-## Projects
-
-| Project | What it is |
-| --- | --- |
-| **[Profile dashboard generator](docs/ARCHITECTURE.md)**<br><sub>this repository · Python · GitHub Actions</sub> | Turns public GitHub API data into the dark and light SVG panels on this page. Refreshed daily, every SVG checked to be script-free, published atomically so a failed run never breaks the profile, covered by unit tests. Read about the [architecture](docs/ARCHITECTURE.md), [data sources](docs/DATA-SOURCES.md) and [privacy rules](docs/PRIVACY.md). |
 
 ## Tech stack
 

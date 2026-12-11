@@ -61,13 +61,13 @@ As a fast pair programmer for well-specified tasks. The plan, the review and the
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/overview-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/analytics/overview-light.svg">
-  <img alt="At a glance: 3,282 contributions in the last 12 months, 3,398 all time, longest streak 24 days." src="assets/analytics/overview-light.svg" width="100%">
+  <img alt="At a glance: 3,343 contributions in the last 12 months, 3,459 all time, longest streak 24 days." src="assets/analytics/overview-light.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/heatmap-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contributions/heatmap-light.svg">
-  <img alt="Contribution heatmap for the last 53 weeks: 3,282 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
+  <img alt="Contribution heatmap for the last 53 weeks: 3,343 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
 </picture>
 
 <details>
@@ -127,7 +127,7 @@ Need a product built or an architecture reviewed? I'm happy to talk.
 ---
 
 <sub>
-Data as of 2026-12-10 (UTC), refreshed daily by GitHub Actions from the public GitHub API.
+Data as of 2026-12-11 (UTC), refreshed daily by GitHub Actions from the public GitHub API.
 Private-repository work appears only as anonymous daily contribution counts.
 Methodology: <a href="docs/DATA-SOURCES.md">data sources</a> · <a href="docs/PRIVACY.md">privacy</a> · <a href="docs/ARCHITECTURE.md">architecture</a>.
 </sub>

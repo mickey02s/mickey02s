@@ -61,13 +61,13 @@ As a fast pair programmer for well-specified tasks. The plan, the review and the
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/overview-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/analytics/overview-light.svg">
-  <img alt="At a glance: 3,787 contributions in the last 12 months, 3,897 all time, longest streak 24 days." src="assets/analytics/overview-light.svg" width="100%">
+  <img alt="At a glance: 3,857 contributions in the last 12 months, 3,967 all time, longest streak 24 days." src="assets/analytics/overview-light.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/heatmap-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contributions/heatmap-light.svg">
-  <img alt="Contribution heatmap for the last 53 weeks: 3,787 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
+  <img alt="Contribution heatmap for the last 53 weeks: 3,857 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
 </picture>
 
 <details>

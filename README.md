@@ -61,13 +61,13 @@ As a fast pair programmer for well-specified tasks. The plan, the review and the
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/overview-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/analytics/overview-light.svg">
-  <img alt="At a glance: 4,330 contributions in the last 12 months, 4,440 all time, longest streak 28 days." src="assets/analytics/overview-light.svg" width="100%">
+  <img alt="At a glance: 4,342 contributions in the last 12 months, 4,452 all time, longest streak 29 days." src="assets/analytics/overview-light.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/heatmap-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contributions/heatmap-light.svg">
-  <img alt="Contribution heatmap for the last 53 weeks: 4,330 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
+  <img alt="Contribution heatmap for the last 53 weeks: 4,342 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
 </picture>
 
 <details>
@@ -77,7 +77,7 @@ As a fast pair programmer for well-specified tasks. The plan, the review and the
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/trends-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contributions/trends-light.svg">
-  <img alt="Contributions by year, current and longest streak (28 days), and consistency metrics." src="assets/contributions/trends-light.svg" width="100%">
+  <img alt="Contributions by year, current and longest streak (29 days), and consistency metrics." src="assets/contributions/trends-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -127,7 +127,7 @@ Need a product built or an architecture reviewed? I'm happy to talk.
 ---
 
 <sub>
-Data as of 2026-12-25 (UTC), refreshed daily by GitHub Actions from the public GitHub API.
+Data as of 2026-12-26 (UTC), refreshed daily by GitHub Actions from the public GitHub API.
 Private-repository work appears only as anonymous daily contribution counts.
 Methodology: <a href="docs/DATA-SOURCES.md">data sources</a> · <a href="docs/PRIVACY.md">privacy</a> · <a href="docs/ARCHITECTURE.md">architecture</a>.
 </sub>

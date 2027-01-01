@@ -61,23 +61,23 @@ As a fast pair programmer for well-specified tasks. The plan, the review and the
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/overview-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/analytics/overview-light.svg">
-  <img alt="At a glance: 4,440 contributions in the last 12 months, 4,550 all time, longest streak 34 days." src="assets/analytics/overview-light.svg" width="100%">
+  <img alt="At a glance: 4,456 contributions in the last 12 months, 4,566 all time, longest streak 35 days." src="assets/analytics/overview-light.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/heatmap-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contributions/heatmap-light.svg">
-  <img alt="Contribution heatmap for the last 53 weeks: 4,440 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
+  <img alt="Contribution heatmap for the last 53 weeks: 4,456 contributions in the last 365 days." src="assets/contributions/heatmap-light.svg" width="100%">
 </picture>
 
 <details>
-<summary><b>📊 More activity</b>: trends, rolling windows, patterns, achievements, 2026 calendar, 3D view and snake</summary>
+<summary><b>📊 More activity</b>: trends, rolling windows, patterns, achievements, 2027 calendar, 3D view and snake</summary>
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/trends-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contributions/trends-light.svg">
-  <img alt="Contributions by year, current and longest streak (34 days), and consistency metrics." src="assets/contributions/trends-light.svg" width="100%">
+  <img alt="Contributions by year, current and longest streak (35 days), and consistency metrics." src="assets/contributions/trends-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -101,7 +101,7 @@ As a fast pair programmer for well-specified tasks. The plan, the review and the
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions/calendar-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contributions/calendar-light.svg">
-  <img alt="Month-by-month contribution calendar for 2026." src="assets/contributions/calendar-light.svg" width="100%">
+  <img alt="Month-by-month contribution calendar for 2027." src="assets/contributions/calendar-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -127,7 +127,7 @@ Need a product built or an architecture reviewed? I'm happy to talk.
 ---
 
 <sub>
-Data as of 2026-12-31 (UTC), refreshed daily by GitHub Actions from the public GitHub API.
+Data as of 2027-01-01 (UTC), refreshed daily by GitHub Actions from the public GitHub API.
 Private-repository work appears only as anonymous daily contribution counts.
 Methodology: <a href="docs/DATA-SOURCES.md">data sources</a> · <a href="docs/PRIVACY.md">privacy</a> · <a href="docs/ARCHITECTURE.md">architecture</a>.
 </sub>
